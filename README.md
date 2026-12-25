@@ -552,6 +552,26 @@ body:not(.admin) .admin-only{display:none}
 #auth label{display:block;margin-bottom:14px}
 #auth input{display:block;width:100%;padding:12px;font:inherit;border:1px solid var(--line);border-radius:12px}
 #new-mail{padding:10px;font:inherit;border:1px solid var(--line);border-radius:12px}
+.panel .container,.panel:not(:first-child) .container,.site-header .container{width:calc(100% - clamp(32px,5vw,96px));max-width:none}
+.panel:not(:first-child) .section :is(h2,h3,p,.prose){max-width:none}
+#contact .container>*,#univers .container>*{max-width:none}
+.container,.panel .container,.panel footer .container{width:calc(100% - 48px);max-width:none}
+.panel .section:not(.hero) :is(.prose,.lead,h2,.about-grid,.contact-grid,.gallery,form){max-width:none}
+.univ{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(24px,5vw,72px);align-items:start}
+.univ figure{margin:0;text-align:center}
+.univ img{width:100%;border-radius:24px;box-shadow:var(--shadow)}
+#univ-vide{margin:0 0 12px;aspect-ratio:4/5;display:grid;place-items:center;border:1px solid var(--line);border-radius:24px;background:#f4f7fb;color:var(--muted)}
+#univ-vide[hidden],.univ img[hidden]{display:none}
+.univ h2{margin-top:0}
+@media(max-width:800px){.univ{grid-template-columns:1fr}}
+#avatar{width:44px;height:44px;padding:0;border-radius:50%;corner-shape:round;border:1px solid var(--line);background:#e6ebf2;color:#47607f;display:grid;place-items:center;cursor:pointer}
+#avatar.on{background:#0a2240;color:#fff}
+#menu{position:fixed;inset:auto 16px auto auto;top:calc(76px + env(safe-area-inset-top));margin:0;width:260px;padding:14px;border-radius:22px;background:rgba(255,255,255,.94);color:var(--ink)}
+#menu:popover-open{animation:in .25s}
+#menu p{margin:0 0 8px;font-size:.85rem;overflow-wrap:anywhere;color:var(--muted)}
+#menu button,#m-admin{display:flex;justify-content:space-between;width:100%;padding:12px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:12px}
+#menu button:hover{background:#f4f7fb}
+#menu [hidden]{display:none}
 </style>
 </head>
 <body>
@@ -559,7 +579,7 @@ body:not(.admin) .admin-only{display:none}
 
   <header class="site-header glass">
     <nav class="nav container" aria-label="Navigation principale">
-      <a class="brand" href="#accueil">Annie Veilly<span>Artiste peintre</span></a><label class="mode">Admin<input type="checkbox" id="mode" role="switch"></label></nav>
+      <a class="brand" href="#accueil">Annie Veilly<span>Artiste peintre</span></a><button type="button" id="avatar" popovertarget="menu" aria-label="Menu du compte"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4 21c1-5 4.5-7 8-7s7 2 8 7"/></svg></button></nav>
   </header>
 
   <main id="contenu" class="pager"><div class="panel"><section class="hero" id="accueil">
@@ -580,25 +600,21 @@ body:not(.admin) .admin-only{display:none}
     </section></div><div class="panel"><section class="section works" id="oeuvres"><div class="container">
 <h2>Œuvres</h2><p class="prose">Faites glisser pour tourner, touchez une toile pour la voir en grand.</p>
 <div class="admin-only admin-box"><h3>Gérer les tableaux</h3>
-<p><span id="who"></span> <button type="button" class="button secondary" id="new-admin">Autoriser un admin</button> <input type="email" id="new-mail" placeholder="E-mail du nouvel admin" aria-label="E-mail du nouvel admin"> <button type="button" class="button secondary" id="logout">Se déconnecter</button></p>
+<p><span id="who"></span> <button type="button" class="button secondary" id="new-admin">Autoriser un admin</button> <input type="email" id="new-mail" placeholder="E-mail du nouvel admin" aria-label="E-mail du nouvel admin"></p>
 <label class="button">Ajouter un tableau<input type="file" id="add" accept="image/*" hidden></label>
 <label class="button secondary">Changer l’image d’accueil<input type="file" id="hero-file" accept="image/*" hidden></label>
 <p id="saved" role="status"></p><ul id="list"></ul></div>
 <div class="stage" id="stage"><div class="ring" id="ring"></div></div>
 <div class="turn"><button type="button" class="button secondary" data-turn="-1">Précédente</button><button type="button" class="button secondary" data-turn="1">Suivante</button></div>
 </div></section></div><div class="panel"><section class="section" id="favoris"><div class="container"><h2>Favoris</h2>
-<p class="prose" id="vide">Aucune toile gardée pour l’instant. Ouvrez une toile et touchez le cœur.</p><div class="gallery" id="favs"></div></div></section></div><div class="panel"><section class="section" id="univers">
-      <div class="container split">
-        <div>
-          <p class="eyebrow">L’univers</p>
-          <h2>Entre figuration et abstraction</h2>
-        </div>
-        <div class="prose">
-          <p>Ce prototype propose une direction artistique libre, colorée et graphique. Les textes définitifs pourront être remplacés par la biographie et le propos d’Annie Veilly.</p>
-          <p>La carte à jouer peut servir de fil conducteur pour créer un univers reconnaissable, entre mémoire, jeu et transmission.</p>
-        </div>
-      </div>
-    </section></div><div class="panel"><section class="section" id="contact">
+<p class="prose" id="vide">Aucune toile gardée pour l’instant. Ouvrez une toile et touchez le cœur.</p><div class="gallery" id="favs"></div></div></section></div><div class="panel"><section class="section" id="univers"><div class="container univ">
+<figure><img id="univ-img" alt="Photo de l’univers d’Annie Veilly" hidden><p id="univ-vide">Photo à venir</p>
+<label class="button admin-only">Choisir la photo<input type="file" id="univ-file" accept="image/*" hidden></label><p class="admin-only" id="univ-msg" role="status"></p></figure>
+<div><h2>Annie Veilly – La métamorphose du regard</h2>
+<p>Artiste peintre, Annie Veilly explore la transformation du regard à travers une œuvre en constante évolution. Formée au pastel et au figuratif, elle a longtemps cherché à capter la réalité des formes et la subtilité de la lumière, avant d’ouvrir son travail à une expression plus libre et personnelle.</p>
+<p>Aujourd’hui, son univers s’organise autour de la couleur, du rythme et du graphisme. La carte à jouer, motif universel et intemporel, devient dans ses œuvres un terrain d’exploration plastique et symbolique, évoquant à la fois mémoire collective, jeu et lien entre les générations.</p>
+<p>Entre figuration et abstraction, Annie Veilly propose une peinture vivante et structurée, où chaque composition invite le regard à se transformer et à s’approprier l’image.</p></div>
+</div></section></div><div class="panel"><section class="section" id="contact">
       <div class="container contact-grid">
         <div>
           <p class="eyebrow">Contact</p>
@@ -620,12 +636,15 @@ body:not(.admin) .admin-only{display:none}
     </div>
   </footer></div></main><nav class="tabs glass" aria-label="Onglets"><a href="#accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Accueil</span></a><a href="#oeuvres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4"/></svg><span>Œuvres</span></a><a href="#favoris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.1-8 11-8 11z"/></svg><span>Favoris</span></a><a href="#univers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 6.5L21 12l-6.500 2.500L12 21l-2.500-6.500L3 12l6.500-2.500z"/></svg><span>Univers</span></a><a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><span>Contact</span></a></nav><dialog id="detail" class="glass" aria-labelledby="d-titre"><button type="button" class="close" aria-label="Fermer">×</button>
 <div class="zoom"><img id="d-img" alt=""></div><div class="meta"><div><h3 id="d-titre"></h3><small id="d-note"></small><br><small>Touchez l’image pour zoomer.</small></div>
-<button type="button" class="heart" id="d-fav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.1-8 11-8 11z"/></svg></button></div></dialog><dialog id="auth" class="glass" aria-labelledby="au-titre"><form id="au-form">
+<button type="button" class="heart" id="d-fav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.1-8 11-8 11z"/></svg></button></div></dialog><div id="menu" popover class="glass"><p id="m-who">Non connecté</p>
+<div id="m-out"><button type="button" id="m-login">Se connecter</button><button type="button" id="m-create">Créer un compte</button></div>
+<div id="m-in" hidden><label class="mode" id="m-admin">Mode admin<input type="checkbox" id="mode" role="switch"></label><button type="button" id="m-pass">Changer le mot de passe</button><button type="button" id="logout">Se déconnecter</button></div></div>
+<dialog id="auth" class="glass" aria-labelledby="au-titre"><form id="au-form">
 <h3 id="au-titre"></h3>
 <label>E-mail<input type="email" id="au-mail" autocomplete="username" required></label>
 <label>Mot de passe (8 caractères minimum)<input type="password" id="au-pass" minlength="8" required></label>
 <p id="au-msg" role="alert"></p>
-<button class="button">Se connecter</button> <button type="button" class="button secondary" id="au-signup">Créer un compte</button> <button type="button" class="button secondary" id="au-cancel">Annuler</button>
+<button class="button">Se connecter</button> <button type="button" class="button secondary" id="au-cancel">Annuler</button>
 </form></dialog>
 <div id="intro" aria-hidden="true"><p>Annie Veilly</p><i></i></div>
 <script>
@@ -744,14 +763,16 @@ new MutationObserver(place).observe(bar,{subtree:true,attributeFilter:['aria-cur
 const ro=new ResizeObserver(place); ro.observe(bar); links.forEach(a=>ro.observe(a));
 const heroImg=$('.hero-art img');
 const URL_='https://oqcwwmtohlrbyecnffkc.supabase.co', KEY='sb_publishable_RPy7fXBgHDpGfY8hbuSa0A_UzTUM-_z';
-let hero=null, session=null, loaded=false;
-const say=t=>$('#saved').textContent=t;
+let hero=null, photo=null, session=null, loaded=false;
+const say=t=>$('#saved').textContent=$('#univ-msg').textContent=t;
+function showPhoto(){const i=$('#univ-img');if(photo)i.src=photo;i.hidden=!photo;$('#univ-vide').hidden=!!photo;}
 async function api(path,{body,headers={},method}={},retry=true){
   const raw=body instanceof Blob;
   const r=await fetch(URL_+path,{method:method||(body?'POST':'GET'),body:body&&!raw?JSON.stringify(body):body,
     headers:{apikey:KEY,...(session?{Authorization:'Bearer '+session.access_token}:{}),...(body?{'Content-Type':raw?body.type:'application/json'}:{}),...headers}});
   if(r.status===401&&retry&&session){
     session=await api('/auth/v1/token?grant_type=refresh_token',{body:{refresh_token:session.refresh_token}},false);
+    keep();
     return api(path,{body,headers,method},false);
   }
   const t=await r.text(); let d=null; try{d=JSON.parse(t);}catch(e){}
@@ -763,7 +784,7 @@ function save(){
   if(!loaded){say('Liste en ligne non chargée : rechargez la page avant de modifier.');return;}
   say('Enregistrement…');
   queue=queue.then(async()=>{
-    try{await api('/rest/v1/site',{body:{id:1,data:{W,hero},updated_at:new Date().toISOString()},headers:{Prefer:'resolution=merge-duplicates'}});say('Enregistré en ligne.');}
+    try{await api('/rest/v1/site',{body:{id:1,data:{W,hero,photo},updated_at:new Date().toISOString()},headers:{Prefer:'resolution=merge-duplicates'}});say('Enregistré en ligne.');}
     catch(e){say('Échec de l’enregistrement. Reconnectez-vous puis réessayez.');}
   });
 }
@@ -801,42 +822,57 @@ function refresh(){
 }
 $('#add').onchange=e=>pick(e.target,src=>{const titre=`Tableau n°${W.length+1}`;W.push({id:'t'+Date.now(),src,alt:titre,titre,note:''});});
 $('#hero-file').onchange=e=>pick(e.target,src=>{hero=heroImg.src=src;});
-const auth=$('#auth'), mode=$('#mode');
-let user=null;
+$('#univ-file').onchange=e=>pick(e.target,src=>{photo=src;showPhoto();});
+const auth=$('#auth'), mode=$('#mode'), menu=$('#menu');
+let user=null, admin=false, task='login';
 function show(on){mode.checked=on;document.body.classList.toggle('admin',on);$('#who').textContent=user?'Connecté : '+user:'';layout();}
-mode.onchange=()=>{
-  if(!mode.checked)return show(false);
-  if(user)return show(true);
-  mode.checked=false; $('#au-form').reset(); $('#au-msg').textContent=''; $('#au-titre').textContent='Espace admin'; auth.showModal();
-};
-const creds=()=>({email:$('#au-mail').value.trim().toLowerCase(),password:$('#au-pass').value});
+function account(){
+  $('#m-who').textContent=user?user+(admin?' · admin':' · visiteur'):'Non connecté';
+  $('#m-out').hidden=!!user; $('#m-in').hidden=!user; $('#m-admin').hidden=!admin;
+  $('#avatar').classList.toggle('on',!!user);
+}
+function keep(){try{session?localStorage.setItem('av-session',session.refresh_token):localStorage.removeItem('av-session');}catch(e){}}
+async function enter(){keep();admin=await api('/rest/v1/rpc/is_admin',{body:{}});user=session.user.email;account();}
+function ask(t){
+  task=t; menu.hidePopover(); $('#au-form').reset(); $('#au-msg').textContent='';
+  const [title,action]={login:['Connexion','Se connecter'],create:['Créer un compte','Créer'],pass:['Nouveau mot de passe','Enregistrer']}[t];
+  $('#au-titre').textContent=title; $('#au-form .button').textContent=action;
+  $('#au-mail').disabled=t==='pass'; $('#au-mail').parentElement.hidden=t==='pass';
+  $('#au-pass').autocomplete=t==='login'?'current-password':'new-password';
+  auth.showModal();
+}
+$('#m-login').onclick=()=>ask('login');
+$('#m-create').onclick=()=>ask('create');
+$('#m-pass').onclick=()=>ask('pass');
+mode.onchange=()=>show(admin&&mode.checked);
 $('#au-form').onsubmit=async e=>{
-  e.preventDefault(); const msg=$('#au-msg'); msg.textContent='Connexion…';
+  e.preventDefault(); const msg=$('#au-msg'); msg.textContent='Un instant…';
+  const creds={email:$('#au-mail').value.trim().toLowerCase(),password:$('#au-pass').value};
   try{
-    session=await api('/auth/v1/token?grant_type=password',{body:creds()});
-    if(!await api('/rest/v1/rpc/is_admin',{body:{}})){session=null;msg.textContent='Ce compte n’est pas autorisé comme admin.';return;}
-    user=session.user.email; auth.close(); show(true);
-  }catch(err){session=null;msg.textContent=err.code==='email_not_confirmed'?'Confirmez d’abord votre adresse avec l’e-mail reçu.':'Connexion impossible : vérifiez l’e-mail et le mot de passe.';}
+    if(task==='create'){await api('/auth/v1/signup',{body:creds});msg.textContent='Confirmez avec l’e-mail reçu, puis connectez-vous.';}
+    else if(task==='pass'){await api('/auth/v1/user',{method:'PUT',body:{password:creds.password}});msg.textContent='Mot de passe modifié.';}
+    else{session=await api('/auth/v1/token?grant_type=password',{body:creds});await enter();auth.close();if(admin)show(true);}
+  }catch(err){msg.textContent=err.code==='email_not_confirmed'?'Confirmez d’abord votre adresse avec l’e-mail reçu.':task==='login'?'Connexion impossible : vérifiez l’e-mail et le mot de passe.':'Impossible : '+err.message;}
 };
-$('#au-signup').onclick=async()=>{
-  if(!$('#au-form').reportValidity())return;
-  const msg=$('#au-msg'); msg.textContent='Création…';
-  try{await api('/auth/v1/signup',{body:creds()});msg.textContent='Vérifiez votre boîte e-mail pour confirmer, puis connectez-vous.';}
-  catch(err){msg.textContent='Création impossible : '+err.message;}
-};
+(async()=>{
+  let t; try{t=localStorage.getItem('av-session');}catch(e){}
+  if(!t)return;
+  try{session=await api('/auth/v1/token?grant_type=refresh_token',{body:{refresh_token:t}});await enter();}
+  catch(e){session=null;keep();}
+})();
 $('#au-cancel').onclick=()=>auth.close();
 $('#new-admin').onclick=async()=>{
   const f=$('#new-mail'), email=f.value.trim().toLowerCase(); if(!email||!f.checkValidity()){say('Saisissez un e-mail valide.');return;}
   try{await api('/rest/v1/admins',{body:{email}});f.value='';say(email+' est autorisé. Cette personne doit maintenant créer son compte.');}
   catch(e){say(e.code==='23505'?'Cet e-mail est déjà autorisé.':'Ajout impossible.');}
 };
-$('#logout').onclick=async()=>{try{await api('/auth/v1/logout',{method:'POST'});}catch(e){}session=null;user=null;show(false);};
+$('#logout').onclick=async()=>{try{await api('/auth/v1/logout',{method:'POST'});}catch(e){}session=null;user=null;admin=false;keep();account();show(false);menu.hidePopover();};
 refresh();
 (async()=>{
   try{
     const d=(await api('/rest/v1/site?id=eq.1&select=data'))[0]?.data;
     loaded=true;
-    if(d){W=d.W;hero=d.hero;if(hero)heroImg.src=hero;refresh();}
+    if(d){W=d.W;hero=d.hero;photo=d.photo;showPhoto();if(hero)heroImg.src=hero;refresh();}
   }catch(e){say('Liste en ligne indisponible.');}
 })();
 </script>
