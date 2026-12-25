@@ -2,7 +2,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Portfolio de démonstration pour Annie Veilly, artiste peintre.">
+  <meta name="description" content="Portfolio d’Annie Veilly, artiste peintre.">
   <title>Annie Veilly — Artiste peintre</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Jost:wght@300;400&display=swap">
   <style>
@@ -508,12 +508,10 @@ button,.button{border-radius:14px;corner-shape:squircle}
 .panel:first-child .container{width:100%}
 .hero .hero-art{position:absolute;inset:0;max-width:none;margin:0;padding:0;border:0;border-radius:0;outline:0;box-shadow:none;transform:none}
 .hero .hero-art img{width:100%;height:100%;object-fit:cover;border-radius:0}
-.hero .hero-copy{position:relative;width:min(640px,100%);padding:clamp(20px,4vw,36px);text-align:center;border-radius:28px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.75);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:0 20px 60px rgba(5,8,25,.22)}
-.hero h1{font-size:clamp(2rem,4.5vw,3.4rem);margin-inline:auto}
-.hero .lead{margin:14px auto 0;color:#0a2240;font-size:1rem}
-.hero .actions{justify-content:center;margin-top:22px}
 .hero .hero-art{z-index:0;pointer-events:none}
-.hero .hero-copy{z-index:1}
+.hero .actions{position:relative;z-index:1;justify-content:center;align-items:center;margin:0;gap:12px}
+.hero .actions .button{width:auto;min-height:48px;padding:12px 24px;color:#fff;background:rgba(15,28,44,.32);border:1px solid rgba(255,255,255,.55);border-radius:999px;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 6px 24px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.22);text-shadow:0 1px 3px rgba(0,0,0,.35);transition:background .2s,box-shadow .2s}
+.hero .actions .button:hover,.hero .actions .button:focus-visible{background:rgba(15,28,44,.55);box-shadow:0 8px 28px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.3)}
 .mode{display:flex;align-items:center;gap:8px;font-size:.9rem;cursor:pointer}
 .mode input{appearance:none;width:51px;height:31px;margin:0;border-radius:99px;background:#d5dde8;position:relative;cursor:pointer;transition:.25s}
 .mode input::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(5,8,25,.25);transition:.25s}
@@ -557,7 +555,7 @@ img{max-width:100%}
 .tabs a{height:50px;font-size:.62rem}
 .panel .section h2{font-size:clamp(1.6rem,8vw,2.2rem)}
 .hero h1{font-size:clamp(1.6rem,7.5vw,2.2rem)}
-.hero .actions .button{width:100%}
+.hero .actions .button{width:auto;padding:10px 16px}
 .turn{gap:8px}.turn .button{padding:10px 16px}
 }
 @media(max-height:520px){
@@ -574,6 +572,16 @@ img{max-width:100%}
 .turn .button{min-height:40px;padding:6px 18px}
 #menu{top:58px;max-height:calc(100dvh - 66px);overflow:auto}
 }
+/* Œuvres et favoris : hauteur commune, proportions conservées */
+:root{--card-height:clamp(120px,min(27vw,42dvh),300px)}
+.ring{height:var(--card-height)}
+.ring button{inset:auto;top:0;left:50%;width:max-content;height:100%;display:flex;align-items:center;justify-content:center;padding:6px;border:2px solid #d5dce5;border-radius:6px}
+.ring button img{border-radius:2px}
+.ring button.au-premier-plan{box-shadow:0 12px 30px rgba(10,34,64,.28);border-color:rgba(161,139,104,.8)}
+.ring button img{width:auto;height:100%;max-width:min(65vw,600px);object-fit:contain}
+#favs{display:flex;flex-wrap:wrap;align-items:flex-start;gap:16px}
+#favs button{height:var(--card-height);width:max-content;display:flex;align-items:center;justify-content:center}
+#favs button img{height:100%;width:auto;max-width:min(70vw,600px);aspect-ratio:auto;object-fit:contain}
 /* Univers */
 .panel:has(>#univers){padding:0}
 .panel>#univers.section{position:relative;min-height:100%;height:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:calc(88px + env(safe-area-inset-top)) clamp(22px,5vw,80px) calc(48px + env(safe-area-inset-bottom));scroll-margin-top:0;background:#fff;color:#0a2240}
@@ -599,14 +607,9 @@ img{max-width:100%}
 
   <main id="contenu" class="pager"><div class="panel"><section class="hero" id="accueil">
       <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Peinture · Couleur · Graphisme</p>
-          <h1>Une peinture qui invite à changer de regard.</h1>
-          <p class="lead">Portfolio de démonstration autour de la figuration, de l’abstraction et du motif de la carte à jouer.</p>
-          <div class="actions">
-            <a class="button" href="#oeuvres">Découvrir les œuvres</a>
-            <a class="button secondary" href="#contact">Me contacter</a>
-          </div>
+        <div class="actions">
+          <a class="button" href="#oeuvres">Découvrir les œuvres</a>
+          <a class="button secondary" href="#contact">Me contacter</a>
         </div>
         <div class="hero-art">
           <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgOTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+Q29tcG9zaXRpb24gYWJzdHJhaXRlIG9yaWdpbmFsZTwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPkRlcyBjYXJ0ZXMgc3R5bGlzw6llcywgZGVzIGNlcmNsZXMgZXQgZGVzIGZvcm1lcyBnw6lvbcOpdHJpcXVlcyBzdXIgdW4gZm9uZCBjcsOobWUuPC9kZXNjPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iOTAwIiBmaWxsPSIjZThkZmQyIi8+CiAgPGNpcmNsZSBjeD0iNjIwIiBjeT0iMTcwIiByPSIxNTAiIGZpbGw9IiNkOWE0NDEiLz4KICA8Y2lyY2xlIGN4PSI2MjAiIGN5PSIxNzAiIHI9IjgyIiBmaWxsPSIjZjVmMWVhIi8+CiAgPHJlY3QgeD0iOTAiIHk9IjE1MCIgd2lkdGg9IjI1MCIgaGVpZ2h0PSIzNjAiIHJ4PSIyOCIgZmlsbD0iI2I0NGIzNiIgdHJhbnNmb3JtPSJyb3RhdGUoLTE4IDkwIDE1MCkiLz4KICA8cmVjdCB4PSIxMzAiIHk9IjE5MCIgd2lkdGg9IjI1MCIgaGVpZ2h0PSIzNjAiIHJ4PSIyOCIgZmlsbD0iI2Y1ZjFlYSIgc3Ryb2tlPSIjMjAyMDFlIiBzdHJva2Utd2lkdGg9IjgiIHRyYW5zZm9ybT0icm90YXRlKDEyIDEzMCAxOTApIi8+CiAgPHBhdGggZD0iTTE3MCAzMDBoMTcwTTE3MCAzNTBoMTEwTTE3MCA0MDBoMTUwIiBzdHJva2U9IiMyMDIwMWUiIHN0cm9rZS13aWR0aD0iMTQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0wIDcwMEw4MDAgNDIwVjkwMEgwWiIgZmlsbD0iIzMxNGM1NyIvPgogIDxwYXRoIGQ9Ik0xMTAgNjUwTDQyMCA1NDBMNjkwIDY5MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjVmMWVhIiBzdHJva2Utd2lkdGg9IjE4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSI0MTAiIGN5PSI1OTAiIHI9IjU0IiBmaWxsPSIjZDlhNDQxIi8+CiAgPHJlY3QgeD0iNTEwIiB5PSI1NjAiIHdpZHRoPSIxNzAiIGhlaWdodD0iMjQwIiByeD0iMjQiIGZpbGw9IiNmNWYxZWEiIHRyYW5zZm9ybT0icm90YXRlKDE4IDUxMCA1NjApIi8+Cjwvc3ZnPgo=" alt="Composition abstraite originale aux formes géométriques">
@@ -635,7 +638,7 @@ img{max-width:100%}
         <div>
           <p class="eyebrow">Contact</p>
           <h2>Échanger au sujet d’une œuvre</h2>
-          <p class="prose">Formulaire de démonstration. Connectez-le à une adresse e-mail ou à un service de formulaires avant la publication.</p>
+          <p class="prose">Pour toute question sur une œuvre ou pour échanger avec Annie Veilly, utilisez le formulaire ci-dessous.</p>
         </div>
         <form class="contact-form" id="contact-form">
           <label>Nom<input type="text" name="nom" required autocomplete="name"></label>
@@ -647,7 +650,7 @@ img{max-width:100%}
       </div>
     </section><footer>
     <div class="container footer-inner">
-      <p>© <span id="year"></span> Annie Veilly — Site de démonstration</p>
+      <p>© <span id="year"></span> Annie Veilly — Artiste peintre</p>
       <a href="#accueil" data-top>Haut de page</a>
     </div>
   </footer></div></main><nav class="tabs glass" aria-label="Onglets"><a href="#accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Accueil</span></a><a href="#oeuvres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4"/></svg><span>Œuvres</span></a><a href="#favoris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.1-8 11-8 11z"/></svg><span>Favoris</span></a><a href="#univers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 6.5L21 12l-6.500 2.500L12 21l-2.500-6.500L3 12l6.500-2.500z"/></svg><span>Univers</span></a><a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><span>Contact</span></a></nav><dialog id="detail" class="glass" aria-labelledby="d-titre"><button type="button" class="close" aria-label="Fermer">×</button>
@@ -719,13 +722,20 @@ $('.close').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
 $('#d-img').onclick=()=>zoom.classList.toggle('on');
 
-const stage=$('#stage'), ring=$('#ring'); let step;
+const stage=$('#stage'), ring=$('#ring'); let step, positions=[];
+const signedTurn=v=>((v%360+540)%360)-180;
+function nearestCard(){
+  return positions.reduce((best,p,i)=>Math.abs(signedTurn(p+angle))<Math.abs(signedTurn(positions[best]+angle))?i:best,0);
+}
+function snapCard(){if(positions.length)angle-=signedTurn(positions[nearestCard()]+angle);}
 let angle=0, x0=null, a0=0, moved=false, radius=0;
 function turn(){
   ring.style.transform=`translateZ(${-radius}px) rotateY(${angle}deg)`;
+  const selected=nearestCard();
   [...ring.children].forEach((c,i)=>{
-    const front=Math.abs(((i*step+angle)%360+540)%360-180)<step/2;
-    c.style.transform=`rotateY(${i*step}deg) translateZ(${radius+(front?30:0)}px) scale(${front?1.4:1})`;
+    const front=i===selected;
+    c.classList.toggle('au-premier-plan',front);
+    c.style.transform=`translateX(-50%) rotateY(${positions[i]??i*step}deg) translateZ(${radius+(front?8:0)}px) scale(${front?1.08:1})`;
   });
 }
 function layout(){
@@ -734,14 +744,29 @@ function layout(){
   const h=Math.max(panel.clientHeight-top-(innerHeight<520?70:108),190);
   const w=Math.round(Math.min((h-20)/(1.25*1.5),panel.clientWidth*.56,460));
   stage.style.setProperty('--w',w+'px'); stage.style.height=h+'px';
-  radius=Math.round((w/2+14)/Math.tan(Math.PI/Math.max(W.length,3)));
+  const widths=[...ring.children].map(c=>(c.offsetWidth || w)+20);
+  if(widths.length>=3){
+    let lo=0, hi=Math.max(...widths)*widths.length;
+    for(let n=0;n<40;n++){
+      const r=(lo+hi)/2;
+      if(widths.reduce((sum,v)=>sum+Math.atan(v/2/r),0)>Math.PI)lo=r;else hi=r;
+    }
+    radius=(lo+hi)/2;
+    const half=widths.map(v=>Math.atan(v/2/radius)*180/Math.PI);
+    positions=[0];
+    for(let i=1;i<widths.length;i++)positions.push(positions[i-1]+half[i-1]+half[i]);
+  }else{
+    radius=Math.max(...widths,w);
+    positions=widths.map((_,i)=>i*step);
+  }
   turn();
 }
 function build(){
   step=360/(W.length||1); angle=0;
   ring.replaceChildren(...W.map((w,i)=>{
     const b=card(w,'Voir ');
-    const front=()=>((i*step+angle)%360+540)%360-180;
+    b.querySelector('img').addEventListener('load',layout,{once:true});
+    const front=()=>((((positions[i]??i*step)+angle)%360+540)%360-180);
     b.onclick=()=>{ if(moved)return; const d=front(); if(Math.abs(d)<1)open(w); else{angle-=d;turn();} };
     b.onfocus=()=>{if(b.matches(':focus-visible')){angle-=front();turn();}stage.scrollLeft=0;};
     return b;
@@ -755,19 +780,23 @@ stage.onpointermove=e=>{
   if(!moved&&Math.abs(dx)>6){moved=true;stage.setPointerCapture(e.pointerId);ring.style.transition='none';}
   if(moved){angle=a0+dx*.35;turn();}
 };
-stage.onpointerup=stage.onpointercancel=()=>{x0=null;ring.style.transition='';angle=Math.round(angle/step)*step;turn();};
+stage.onpointerup=stage.onpointercancel=()=>{x0=null;ring.style.transition='';snapCard();turn();};
 let rest;
 stage.addEventListener('wheel',e=>{
   if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;
   e.preventDefault();
   ring.style.transition='none'; angle-=e.deltaX*.25; turn();
   clearTimeout(rest);
-  rest=setTimeout(()=>{ring.style.transition='';angle=Math.round(angle/step)*step;turn();},140);
+  rest=setTimeout(()=>{ring.style.transition='';snapCard();turn();},140);
 },{passive:false});
-$$('[data-turn]').forEach(b=>b.onclick=()=>{angle-=step*b.dataset.turn;turn();});
+$$('[data-turn]').forEach(b=>b.onclick=()=>{
+  if(!positions.length)return;
+  const i=nearestCard(), next=(i+Number(b.dataset.turn)+positions.length)%positions.length;
+  angle-=signedTurn(positions[next]+angle);turn();
+});
 addEventListener('resize',layout);
 
-$('#contact-form').addEventListener('submit',e=>{e.preventDefault();$('#form-status').textContent='Démonstration : le message n’est pas envoyé pour le moment.';});
+$('#contact-form').addEventListener('submit',e=>{e.preventDefault();$('#form-status').textContent='L’envoi du message est actuellement indisponible.';});
 $('#year').textContent=new Date().getFullYear();
 const dot=document.createElement('i'); dot.className='dot'; dot.setAttribute('aria-hidden','true'); bar.prepend(dot);
 function place(){
