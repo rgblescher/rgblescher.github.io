@@ -1,3 +1,4 @@
+<!doctype html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
@@ -572,6 +573,35 @@ body:not(.admin) .admin-only{display:none}
 #menu button,#m-admin{display:flex;justify-content:space-between;width:100%;padding:12px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:12px}
 #menu button:hover{background:#f4f7fb}
 #menu [hidden]{display:none}
+img{max-width:100%}
+.hero h1,h2{overflow-wrap:break-word}
+.tabs{overflow:hidden}
+@media(max-width:600px){
+.site-header{left:calc(68px + env(safe-area-inset-left))}
+.pager{margin-left:calc(68px + env(safe-area-inset-left))}
+.tabs{left:calc(5px + env(safe-area-inset-left));width:58px;padding:4px}
+.tabs.small{width:52px}
+.tabs a{height:50px;font-size:.62rem}
+.panel .container,.container{width:calc(100% - 28px)}
+.panel .section h2{font-size:clamp(1.6rem,8vw,2.2rem)}
+.hero h1{font-size:clamp(1.6rem,7.5vw,2.2rem)}
+.hero .actions .button{width:100%}
+.turn{gap:8px}.turn .button{padding:10px 16px}
+}
+@media(max-height:520px){
+.nav{min-height:52px}.brand span{display:none}
+.panel{padding-top:calc(52px + env(safe-area-inset-top));padding-bottom:8px}
+.panel:first-child{padding:0}
+.panel .section{padding-top:14px}
+.tabs{gap:2px}.tabs a{height:46px}.tabs span{display:none}
+.hero .hero-grid{padding-top:60px;padding-bottom:10px}
+.hero .hero-copy{padding:14px 20px}
+.hero h1{font-size:1.7rem}.hero .lead{display:none}.hero .actions{margin-top:10px}
+.hero .actions .button{width:auto;min-height:42px;padding:8px 18px}
+#oeuvres .prose{display:none}#oeuvres h2{font-size:1.5rem;margin:0}
+.turn .button{min-height:40px;padding:6px 18px}
+#menu{top:58px;max-height:calc(100dvh - 66px);overflow:auto}
+}
 </style>
 </head>
 <body>
@@ -715,8 +745,8 @@ function turn(){
 function layout(){
   const panel=stage.closest('.panel');
   const top=stage.getBoundingClientRect().top-panel.getBoundingClientRect().top+panel.scrollTop;
-  const h=Math.max(panel.clientHeight-top-108,280);
-  const w=Math.round(Math.min((h-20)/(1.25*1.5),innerWidth*.5,460));
+  const h=Math.max(panel.clientHeight-top-(innerHeight<520?70:108),190);
+  const w=Math.round(Math.min((h-20)/(1.25*1.5),panel.clientWidth*.56,460));
   stage.style.setProperty('--w',w+'px'); stage.style.height=h+'px';
   radius=Math.round((w/2+14)/Math.tan(Math.PI/Math.max(W.length,3)));
   turn();
