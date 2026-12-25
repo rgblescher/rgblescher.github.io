@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Portfolio de démonstration pour Annie Veilly, artiste peintre.">
+  <title>Annie Veilly — Artiste peintre</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Jost:wght@300;400&display=swap">
+  <style>
+:root {
+  --paper: #f5f1ea;
+  --ink: #20201e;
+  --muted: #66625c;
+  --accent: #b44b36;
+  --accent-dark: #8f3528;
+  --line: #d8d0c4;
+  --white: #fffdf9;
+  --radius: 18px;
+  --shadow: 0 18px 50px rgba(32, 32, 30, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+.container {
+  width: min(1120px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 20px;
+  z-index: 10;
+  padding: 10px 16px;
+  color: var(--white);
+  background: var(--ink);
+  border-radius: 8px;
+}
+
+.skip-link:focus {
+  top: 20px;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(245, 241, 234, 0.94);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+}
+
+.nav {
+  min-height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  flex-direction: column;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+.brand span {
+  margin-top: 6px;
+  color: var(--muted);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-links a,
+.footer-inner a {
+  text-decoration: none;
+}
+
+.nav-links a:hover,
+.footer-inner a:hover {
+  color: var(--accent);
+}
+
+.nav-toggle {
+  display: none;
+  padding: 8px 12px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.hero {
+  padding: 72px 0 88px;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 64px;
+}
+
+.eyebrow {
+  margin: 0 0 16px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+h1 {
+  max-width: 680px;
+  font-size: clamp(2.8rem, 6vw, 5.4rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+}
+
+.lead {
+  max-width: 560px;
+  margin: 28px 0 0;
+  color: var(--muted);
+  font-size: 1.12rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 20px;
+  color: var(--white);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+
+.button.secondary {
+  color: var(--ink);
+  background: transparent;
+  border-color: var(--line);
+}
+
+.button.secondary:hover {
+  background: var(--white);
+}
+
+.hero-art {
+  padding: 14px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  transform: rotate(2deg);
+}
+
+.hero-art img {
+  width: 100%;
+  border-radius: 18px;
+}
+
+.section {
+  padding: 88px 0;
+  border-top: 1px solid var(--line);
+}
+
+.split,
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 64px;
+}
+
+.prose {
+  color: var(--muted);
+}
+
+.prose p:first-child {
+  margin-top: 0;
+}
+
+.works {
+  background: var(--white);
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.section-heading > p {
+  max-width: 320px;
+  margin: 0;
+  color: var(--muted);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.gallery figure {
+  margin: 0;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+
+.gallery figure:hover img {
+  transform: scale(1.03);
+}
+
+.gallery figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px;
+}
+
+.gallery figcaption small {
+  color: var(--muted);
+}
+
+.contact-form {
+  display: grid;
+  gap: 18px;
+  padding: 28px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.contact-form label {
+  display: grid;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: 3px solid rgba(180, 75, 54, 0.25);
+  border-color: var(--accent);
+}
+
+.contact-form .button {
+  justify-self: start;
+}
+
+.form-status {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+footer {
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.footer-inner p {
+  margin: 0;
+}
+
+@media (max-width: 800px) {
+  .nav {
+    min-height: 72px;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 20px 20px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero {
+    padding: 48px 0 64px;
+  }
+
+  .hero-grid,
+  .split,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .hero-art {
+    max-width: 520px;
+    transform: none;
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading,
+  .footer-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .gallery img {
+    transition: none;
+  }
+}
+
+
+html,body{height:100%;overflow:hidden}
+.glass{background:rgba(255,253,249,.68);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.7);box-shadow:var(--shadow)}
+.site-header{position:fixed;left:calc(92px + env(safe-area-inset-left));right:0;padding-top:env(safe-area-inset-top)}
+.nav{min-height:68px}
+.pager{height:100vh;height:100dvh;margin-left:calc(92px + env(safe-area-inset-left));overflow-x:hidden;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+.pager::-webkit-scrollbar{display:none}
+.panel{height:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;padding:calc(68px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom))}
+.panel .container{width:min(1120px,calc(100% - 32px))}
+.panel .section{border:0;padding:48px 0;background:none}
+.tabs{position:fixed;z-index:8;left:calc(8px + env(safe-area-inset-left));top:calc(8px + env(safe-area-inset-top));bottom:calc(8px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;gap:10px;padding:6px;border-radius:999px;width:76px;transition:width .3s}
+.tabs a{display:flex;flex-direction:column;align-items:center;padding:12px 0;border-radius:999px;text-decoration:none;font-size:.7rem;color:var(--muted);transition:.3s}
+.tabs a[aria-current]{background:var(--ink);color:var(--white)}
+.tabs span{max-height:20px;overflow:hidden;transition:.3s}
+.tabs.small{width:58px}
+.tabs.small span{max-height:0;opacity:0}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;transition:transform .25s}
+a:hover>svg,button:hover>svg{transform:translateY(-2px) rotate(-6deg)}
+a:active>svg,button:active>svg{transform:scale(.8)}
+.tabs a[aria-current] svg,.heart[aria-pressed=true] svg{animation:pop .45s}
+@keyframes pop{45%{transform:scale(1.35)}}
+.heart{border:0;background:none;color:var(--accent);padding:10px;cursor:pointer}
+.heart svg{width:30px;height:30px}
+.heart[aria-pressed=true] svg{fill:currentColor}
+.stage{--w:min(230px,50vw);height:calc(var(--w)*1.25 + 70px);perspective:1100px;overflow:hidden;touch-action:pan-y;cursor:grab;display:grid;place-items:center;user-select:none}
+.ring{position:relative;width:var(--w);height:calc(var(--w)*1.25);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.ring button{position:absolute;inset:0;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--white);cursor:pointer;backface-visibility:hidden}
+.ring img,.gallery button img{width:100%;height:100%;object-fit:cover;border-radius:8px;pointer-events:none}
+.turn{display:flex;justify-content:center;gap:12px}
+.gallery button{border:1px solid var(--line);background:var(--white);border-radius:var(--radius);padding:8px;font:inherit;cursor:pointer}
+.gallery button img{aspect-ratio:4/5;height:auto}
+dialog{width:min(620px,calc(100% - 24px));max-height:92dvh;padding:14px;border-radius:24px;color:var(--ink)}
+dialog::backdrop{background:rgba(32,32,30,.55)}
+dialog[open]{animation:in .3s}
+@keyframes in{from{opacity:0;transform:scale(.94)}}
+.close{float:right;border:0;background:none;font-size:1.8rem;cursor:pointer;min-width:44px}
+.zoom{clear:both;overflow:auto;max-height:64dvh;border-radius:14px}
+.zoom img{width:100%;max-height:64dvh;object-fit:contain;cursor:zoom-in}
+.zoom.on img{width:220%;max-width:none;max-height:none;cursor:zoom-out}
+.meta{display:flex;justify-content:space-between;align-items:center}
+.meta h3{margin:8px 0 0;font:400 1.4rem Georgia,serif}
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;background:var(--paper);font:400 clamp(2.4rem,9vw,4.5rem) Georgia,serif;animation:out .5s 1.9s forwards}
+#intro p{margin:0;animation:in 1.2s both}
+#intro i{height:2px;width:120px;background:var(--accent);animation:line 1.4s .3s both}
+@keyframes line{from{width:0}}
+@keyframes out{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}*{animation:none!important;transition:none!important}}
+
+:root{--paper:#050819;--ink:#f4f7fb;--white:#0a2240;--muted:#a9bcd3;--accent:#2c8cbf;--accent-dark:#184f7a;--line:rgba(44,140,191,.3);--radius:4px;--shadow:0 30px 80px rgba(0,0,0,.5);color-scheme:dark}
+body{font-family:Jost,system-ui,sans-serif;font-weight:300;background:radial-gradient(90% 70% at 80% 0,#0a2240,#050819 70%) fixed #050819}
+h1,h2,.brand,.meta h3,#intro{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300}
+.brand{font-size:1.7rem}.brand span{font-family:Jost,sans-serif;text-transform:none;letter-spacing:.06em}
+.eyebrow{display:none}
+.works{background:none}
+.glass{background:rgba(10,34,64,.55);border-color:rgba(244,247,251,.14)}
+.button{color:#050819;background:#f4f7fb;border-color:#f4f7fb;border-radius:2px;font-weight:400;letter-spacing:.04em;min-height:52px;padding:12px 30px}
+.button:hover{color:#f4f7fb;background:#184f7a;border-color:#2c8cbf}
+.button.secondary{color:#f4f7fb;background:transparent;border-color:#2c8cbf}
+.button.secondary:hover{background:#0a2240}
+.hero-art{background:#0a2240;border-radius:2px;transform:none;outline:1px solid #2c8cbf;outline-offset:10px}
+.hero-art img,.ring img,.gallery button img,.zoom{border-radius:0}
+.ring button,.gallery button{background:#f4f7fb;border:0;border-radius:2px;padding:10px;box-shadow:var(--shadow)}
+.contact-form label{font-weight:400}
+.contact-form input,.contact-form textarea{background:transparent;border-width:0 0 1px;border-radius:0}
+.form-status{color:#2c8cbf}
+dialog{border-radius:6px}
+dialog::backdrop{background:rgba(5,9,20,.82)}
+.close{color:#f4f7fb}
+
+:root{--paper:#fff;--ink:#0a2240;--white:#fff;--muted:#47607f;--line:rgba(24,79,122,.18);--shadow:0 20px 50px rgba(10,34,64,.14);color-scheme:light}
+body{background:#fff}
+#intro{background:#fff}
+.glass{background:rgba(244,247,251,.72);border-color:rgba(24,79,122,.14)}
+.button{color:#fff;background:#0a2240;border-color:#0a2240}
+.button:hover{color:#fff}
+.button.secondary{color:#0a2240;border-color:#184f7a}
+.button.secondary:hover{color:#0a2240;background:#f4f7fb}
+.hero-art{background:#f4f7fb}
+.contact-form{background:#f4f7fb}
+.form-status{color:#184f7a}
+.close{color:#0a2240}
+dialog::backdrop{background:rgba(5,8,25,.55)}
+button,.button{border-radius:14px;corner-shape:squircle}
+.ring button,.gallery button{border-radius:22px;border:1px solid var(--line)}
+.ring img,.gallery button img{border-radius:14px}
+@supports (corner-shape:squircle){button,.button{border-radius:22px}.ring button,.gallery button{border-radius:34px}}
+.tabs a{position:relative;z-index:1;justify-content:center;flex:none;height:62px;padding:0;border-radius:50%}
+.tabs a[aria-current]{background:none;color:#fff}
+.tabs.small a{height:44px}
+.dot{position:absolute;top:0;left:0;border-radius:50%;background:#050819;transition:transform .5s cubic-bezier(.3,1.3,.5,1),width .3s,height .3s}
+
+.panel:first-child{padding:0}
+.panel:first-child .hero{position:relative;min-height:100%;padding:0;display:flex;align-items:flex-end;justify-content:center}
+.hero .hero-grid{display:flex;justify-content:center;width:100%;padding:calc(84px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));margin:0}
+.panel:first-child .container{width:100%}
+.hero .hero-art{position:absolute;inset:0;max-width:none;margin:0;padding:0;border:0;border-radius:0;outline:0;box-shadow:none;transform:none}
+.hero .hero-art img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.hero .hero-copy{position:relative;width:min(640px,100%);padding:clamp(20px,4vw,36px);text-align:center;border-radius:28px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.75);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:0 20px 60px rgba(5,8,25,.22)}
+.hero h1{font-size:clamp(2rem,4.5vw,3.4rem);margin-inline:auto}
+.hero .lead{margin:14px auto 0;color:#0a2240;font-size:1rem}
+.hero .actions{justify-content:center;margin-top:22px}
+.hero .hero-art{z-index:0;pointer-events:none}
+.hero .hero-copy{z-index:1}
+.mode{display:flex;align-items:center;gap:8px;font-size:.9rem;cursor:pointer}
+.mode input{appearance:none;width:51px;height:31px;margin:0;border-radius:99px;background:#d5dde8;position:relative;cursor:pointer;transition:.25s}
+.mode input::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(5,8,25,.25);transition:.25s}
+.mode input:checked{background:#184f7a}.mode input:checked::after{transform:translateX(20px)}
+body:not(.admin) .admin-only{display:none}
+.admin-box{margin:20px 0;padding:20px;border:1px solid var(--line);border-radius:24px;background:#f4f7fb}
+.admin-box h3{margin:0 0 12px}.admin-box>label{margin:0 8px 8px 0}
+#list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+#list li{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+#list img{width:52px;height:65px;object-fit:cover;border-radius:8px}
+#list input[type=text]{flex:1;min-width:120px;padding:10px;font:inherit;border:1px solid var(--line);border-radius:12px}
+#list .button{min-height:40px;padding:6px 14px}
+.ring button{transition:transform .35s}
+.stage{height:calc(var(--w)*1.25*1.45 + 50px)}
+#oeuvres.section{padding-bottom:0}
+#oeuvres .prose{margin-bottom:8px}
+.turn .button{margin-top:8px}
+#auth{width:min(380px,calc(100% - 24px));padding:24px;background:#fff}
+#auth label{display:block;margin-bottom:14px}
+#auth input{display:block;width:100%;padding:12px;font:inherit;border:1px solid var(--line);border-radius:12px}
+#new-mail{padding:10px;font:inherit;border:1px solid var(--line);border-radius:12px}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header glass">
+    <nav class="nav container" aria-label="Navigation principale">
+      <a class="brand" href="#accueil">Annie Veilly<span>Artiste peintre</span></a><label class="mode">Admin<input type="checkbox" id="mode" role="switch"></label></nav>
+  </header>
+
+  <main id="contenu" class="pager"><div class="panel"><section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Peinture · Couleur · Graphisme</p>
+          <h1>Une peinture qui invite à changer de regard.</h1>
+          <p class="lead">Portfolio de démonstration autour de la figuration, de l’abstraction et du motif de la carte à jouer.</p>
+          <div class="actions">
+            <a class="button" href="#oeuvres">Découvrir les œuvres</a>
+            <a class="button secondary" href="#contact">Me contacter</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgOTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+Q29tcG9zaXRpb24gYWJzdHJhaXRlIG9yaWdpbmFsZTwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPkRlcyBjYXJ0ZXMgc3R5bGlzw6llcywgZGVzIGNlcmNsZXMgZXQgZGVzIGZvcm1lcyBnw6lvbcOpdHJpcXVlcyBzdXIgdW4gZm9uZCBjcsOobWUuPC9kZXNjPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iOTAwIiBmaWxsPSIjZThkZmQyIi8+CiAgPGNpcmNsZSBjeD0iNjIwIiBjeT0iMTcwIiByPSIxNTAiIGZpbGw9IiNkOWE0NDEiLz4KICA8Y2lyY2xlIGN4PSI2MjAiIGN5PSIxNzAiIHI9IjgyIiBmaWxsPSIjZjVmMWVhIi8+CiAgPHJlY3QgeD0iOTAiIHk9IjE1MCIgd2lkdGg9IjI1MCIgaGVpZ2h0PSIzNjAiIHJ4PSIyOCIgZmlsbD0iI2I0NGIzNiIgdHJhbnNmb3JtPSJyb3RhdGUoLTE4IDkwIDE1MCkiLz4KICA8cmVjdCB4PSIxMzAiIHk9IjE5MCIgd2lkdGg9IjI1MCIgaGVpZ2h0PSIzNjAiIHJ4PSIyOCIgZmlsbD0iI2Y1ZjFlYSIgc3Ryb2tlPSIjMjAyMDFlIiBzdHJva2Utd2lkdGg9IjgiIHRyYW5zZm9ybT0icm90YXRlKDEyIDEzMCAxOTApIi8+CiAgPHBhdGggZD0iTTE3MCAzMDBoMTcwTTE3MCAzNTBoMTEwTTE3MCA0MDBoMTUwIiBzdHJva2U9IiMyMDIwMWUiIHN0cm9rZS13aWR0aD0iMTQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0wIDcwMEw4MDAgNDIwVjkwMEgwWiIgZmlsbD0iIzMxNGM1NyIvPgogIDxwYXRoIGQ9Ik0xMTAgNjUwTDQyMCA1NDBMNjkwIDY5MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjVmMWVhIiBzdHJva2Utd2lkdGg9IjE4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSI0MTAiIGN5PSI1OTAiIHI9IjU0IiBmaWxsPSIjZDlhNDQxIi8+CiAgPHJlY3QgeD0iNTEwIiB5PSI1NjAiIHdpZHRoPSIxNzAiIGhlaWdodD0iMjQwIiByeD0iMjQiIGZpbGw9IiNmNWYxZWEiIHRyYW5zZm9ybT0icm90YXRlKDE4IDUxMCA1NjApIi8+Cjwvc3ZnPgo=" alt="Composition abstraite originale aux formes géométriques">
+        </div>
+      </div>
+    </section></div><div class="panel"><section class="section works" id="oeuvres"><div class="container">
+<h2>Œuvres</h2><p class="prose">Faites glisser pour tourner, touchez une toile pour la voir en grand.</p>
+<div class="admin-only admin-box"><h3>Gérer les tableaux</h3>
+<p><span id="who"></span> <button type="button" class="button secondary" id="new-admin">Autoriser un admin</button> <input type="email" id="new-mail" placeholder="E-mail du nouvel admin" aria-label="E-mail du nouvel admin"> <button type="button" class="button secondary" id="logout">Se déconnecter</button></p>
+<label class="button">Ajouter un tableau<input type="file" id="add" accept="image/*" hidden></label>
+<label class="button secondary">Changer l’image d’accueil<input type="file" id="hero-file" accept="image/*" hidden></label>
+<p id="saved" role="status"></p><ul id="list"></ul></div>
+<div class="stage" id="stage"><div class="ring" id="ring"></div></div>
+<div class="turn"><button type="button" class="button secondary" data-turn="-1">Précédente</button><button type="button" class="button secondary" data-turn="1">Suivante</button></div>
+</div></section></div><div class="panel"><section class="section" id="favoris"><div class="container"><h2>Favoris</h2>
+<p class="prose" id="vide">Aucune toile gardée pour l’instant. Ouvrez une toile et touchez le cœur.</p><div class="gallery" id="favs"></div></div></section></div><div class="panel"><section class="section" id="univers">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">L’univers</p>
+          <h2>Entre figuration et abstraction</h2>
+        </div>
+        <div class="prose">
+          <p>Ce prototype propose une direction artistique libre, colorée et graphique. Les textes définitifs pourront être remplacés par la biographie et le propos d’Annie Veilly.</p>
+          <p>La carte à jouer peut servir de fil conducteur pour créer un univers reconnaissable, entre mémoire, jeu et transmission.</p>
+        </div>
+      </div>
+    </section></div><div class="panel"><section class="section" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Échanger au sujet d’une œuvre</h2>
+          <p class="prose">Formulaire de démonstration. Connectez-le à une adresse e-mail ou à un service de formulaires avant la publication.</p>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <label>Nom<input type="text" name="nom" required autocomplete="name"></label>
+          <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
+          <label>Message<textarea name="message" rows="5" required></textarea></label>
+          <button class="button" type="submit">Envoyer le message</button>
+          <p class="form-status" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section><footer>
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Annie Veilly — Site de démonstration</p>
+      <a href="#accueil" data-top>Haut de page</a>
+    </div>
+  </footer></div></main><nav class="tabs glass" aria-label="Onglets"><a href="#accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Accueil</span></a><a href="#oeuvres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4"/></svg><span>Œuvres</span></a><a href="#favoris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.1-8 11-8 11z"/></svg><span>Favoris</span></a><a href="#univers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 6.5L21 12l-6.500 2.500L12 21l-2.500-6.500L3 12l6.500-2.500z"/></svg><span>Univers</span></a><a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><span>Contact</span></a></nav><dialog id="detail" class="glass" aria-labelledby="d-titre"><button type="button" class="close" aria-label="Fermer">×</button>
+<div class="zoom"><img id="d-img" alt=""></div><div class="meta"><div><h3 id="d-titre"></h3><small id="d-note"></small><br><small>Touchez l’image pour zoomer.</small></div>
+<button type="button" class="heart" id="d-fav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.1-8 11-8 11z"/></svg></button></div></dialog><dialog id="auth" class="glass" aria-labelledby="au-titre"><form id="au-form">
+<h3 id="au-titre"></h3>
+<label>E-mail<input type="email" id="au-mail" autocomplete="username" required></label>
+<label>Mot de passe (8 caractères minimum)<input type="password" id="au-pass" minlength="8" required></label>
+<p id="au-msg" role="alert"></p>
+<button class="button">Se connecter</button> <button type="button" class="button secondary" id="au-signup">Créer un compte</button> <button type="button" class="button secondary" id="au-cancel">Annuler</button>
+</form></dialog>
+<div id="intro" aria-hidden="true"><p>Annie Veilly</p><i></i></div>
+<script>
+let W=[{"id": "t1", "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNzUwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+Q29tcG9zaXRpb24gbsKwMTwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPklsbHVzdHJhdGlvbiBhYnN0cmFpdGUgb3JpZ2luYWxlIGF2ZWMgZGVzIGNhcnRlcyBzdHlsaXPDqWVzLjwvZGVzYz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9Ijc1MCIgZmlsbD0iI2Q5YTQ0MSIvPgogIDxyZWN0IHg9IjgwIiB5PSI5MCIgd2lkdGg9IjI1MCIgaGVpZ2h0PSIzNzAiIHJ4PSIyNCIgZmlsbD0iI2Y1ZjFlYSIgc3Ryb2tlPSIjMjAyMDFlIiBzdHJva2Utd2lkdGg9IjgiIHRyYW5zZm9ybT0icm90YXRlKC0xNCA4MCA5MCkiLz4KICA8cmVjdCB4PSIyNTAiIHk9IjE2MCIgd2lkdGg9IjI1MCIgaGVpZ2h0PSIzNzAiIHJ4PSIyNCIgZmlsbD0iI2I0NGIzNiIgc3Ryb2tlPSIjMjAyMDFlIiBzdHJva2Utd2lkdGg9IjgiIHRyYW5zZm9ybT0icm90YXRlKDE2IDI1MCAxNjApIi8+CiAgPGNpcmNsZSBjeD0iMzAwIiBjeT0iMzMwIiByPSI3MCIgZmlsbD0iIzMxNGM1NyIvPgogIDxwYXRoIGQ9Ik0wIDYyMEw2MDAgNDgwVjc1MEgwWiIgZmlsbD0iIzIwMjAxZSIvPgogIDxwYXRoIGQ9Ik05MCA1ODBMNTEwIDUxMCIgc3Ryb2tlPSIjZjVmMWVhIiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==", "alt": "Composition abstraite originale aux cartes stylisées", "titre": "Composition n°1", "note": "Illustration provisoire"}, {"id": "t2", "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNzUwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+Q29tcG9zaXRpb24gbsKwMjwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPklsbHVzdHJhdGlvbiBhYnN0cmFpdGUgb3JpZ2luYWxlIGF2ZWMgZGVzIGZvcm1lcyBjb2xvcsOpZXMuPC9kZXNjPgogIDxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iNzUwIiBmaWxsPSIjMzE0YzU3Ii8+CiAgPGNpcmNsZSBjeD0iMTYwIiBjeT0iMTcwIiByPSIxMjAiIGZpbGw9IiNkOWE0NDEiLz4KICA8Y2lyY2xlIGN4PSI0NTAiIGN5PSIyNTAiIHI9IjkwIiBmaWxsPSIjYjQ0YjM2Ii8+CiAgPHJlY3QgeD0iMTEwIiB5PSIzMDAiIHdpZHRoPSIzODAiIGhlaWdodD0iMjUwIiByeD0iNDAiIGZpbGw9IiNmNWYxZWEiIHRyYW5zZm9ybT0icm90YXRlKC04IDExMCAzMDApIi8+CiAgPHBhdGggZD0iTTE1MCA0MjBMNDUwIDM1MCIgc3Ryb2tlPSIjMjAyMDFlIiBzdHJva2Utd2lkdGg9IjE4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMCA2ODBMNjAwIDU2MFY3NTBIMFoiIGZpbGw9IiNiNDRiMzYiLz4KICA8Y2lyY2xlIGN4PSIzMDAiIGN5PSI1OTAiIHI9IjQ4IiBmaWxsPSIjZjVmMWVhIi8+Cjwvc3ZnPgo=", "alt": "Composition abstraite originale aux formes colorées", "titre": "Composition n°2", "note": "Illustration provisoire"}, {"id": "t3", "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNzUwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+Q29tcG9zaXRpb24gbsKwMzwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPklsbHVzdHJhdGlvbiBhYnN0cmFpdGUgb3JpZ2luYWxlIGF2ZWMgZGVzIGxpZ25lcyBldCBkZXMgYXBsYXRzLjwvZGVzYz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9Ijc1MCIgZmlsbD0iI2Y1ZjFlYSIvPgogIDxwYXRoIGQ9Ik0wIDBINjAwVjI1MEwwIDQyMFoiIGZpbGw9IiNiNDRiMzYiLz4KICA8cGF0aCBkPSJNMCA1MjBMNjAwIDMwMFY3NTBIMFoiIGZpbGw9IiNkOWE0NDEiLz4KICA8cmVjdCB4PSIxMjAiIHk9IjE2MCIgd2lkdGg9IjM2MCIgaGVpZ2h0PSI0MzAiIHJ4PSIzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjAyMDFlIiBzdHJva2Utd2lkdGg9IjEyIiB0cmFuc2Zvcm09InJvdGF0ZSgxMCAxMjAgMTYwKSIvPgogIDxwYXRoIGQ9Ik04MCA2MDBMNTIwIDEyME04MCAxMjBMNTIwIDYwMCIgc3Ryb2tlPSIjMzE0YzU3IiBzdHJva2Utd2lkdGg9IjE0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIzMDAiIGN5PSIzNzUiIHI9Ijc0IiBmaWxsPSIjZjVmMWVhIiBzdHJva2U9IiMyMDIwMWUiIHN0cm9rZS13aWR0aD0iMTAiLz4KPC9zdmc+Cg==", "alt": "Composition abstraite originale aux lignes et aplats", "titre": "Composition n°3", "note": "Illustration provisoire"}, {"id": "t4", "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20500%22%3E%3Crect%20width%3D%22400%22%20height%3D%22500%22%20fill%3D%22%23f4f7fb%22/%3E%3Crect%20x%3D%2228%22%20y%3D%2228%22%20width%3D%22344%22%20height%3D%22444%22%20fill%3D%22none%22%20stroke%3D%22%23184f7a%22/%3E%3Ctext%20x%3D%22200%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%22%20font-size%3D%2228%22%20fill%3D%22%230a2240%22%3EToile%20%C3%A0%20venir%3C/text%3E%3C/svg%3E", "alt": "Emplacement pour une toile à venir", "titre": "Toile n°4", "note": "Emplacement réservé"}, {"id": "t5", "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20500%22%3E%3Crect%20width%3D%22400%22%20height%3D%22500%22%20fill%3D%22%23f4f7fb%22/%3E%3Crect%20x%3D%2228%22%20y%3D%2228%22%20width%3D%22344%22%20height%3D%22444%22%20fill%3D%22none%22%20stroke%3D%22%23184f7a%22/%3E%3Ctext%20x%3D%22200%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%22%20font-size%3D%2228%22%20fill%3D%22%230a2240%22%3EToile%20%C3%A0%20venir%3C/text%3E%3C/svg%3E", "alt": "Emplacement pour une toile à venir", "titre": "Toile n°5", "note": "Emplacement réservé"}, {"id": "t6", "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20500%22%3E%3Crect%20width%3D%22400%22%20height%3D%22500%22%20fill%3D%22%23f4f7fb%22/%3E%3Crect%20x%3D%2228%22%20y%3D%2228%22%20width%3D%22344%22%20height%3D%22444%22%20fill%3D%22none%22%20stroke%3D%22%23184f7a%22/%3E%3Ctext%20x%3D%22200%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%22%20font-size%3D%2228%22%20fill%3D%22%230a2240%22%3EToile%20%C3%A0%20venir%3C/text%3E%3C/svg%3E", "alt": "Emplacement pour une toile à venir", "titre": "Toile n°6", "note": "Emplacement réservé"}];
+for(let n=W.length+1;n<=30;n++)W.push({...W[W.length-1],id:'t'+n,titre:`Toile n°${n}`});
+const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const intro=$('#intro'); intro.onclick=()=>intro.remove(); setTimeout(()=>intro.remove(),2500);
+
+const pager=$('.pager'), panels=$$('.panel'), links=$$('.tabs a'), bar=$('.tabs');
+const ids=links.map(a=>a.hash);
+let current=-1;
+function active(i){
+  if(i===current)return; current=i;
+  links.forEach((a,k)=>k===i?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  panels.forEach((p,k)=>p.inert=k!==i);
+  bar.classList.toggle('small',panels[i].scrollTop>40);
+  history.replaceState(null,'',ids[i]);
+}
+function go(i,smooth=true){pager.scrollTo({top:i*pager.clientHeight,behavior:smooth&&!calm?'smooth':'auto'});}
+pager.addEventListener('scroll',()=>active(Math.round(pager.scrollTop/pager.clientHeight)),{passive:true});
+panels.forEach(p=>p.addEventListener('scroll',()=>bar.classList.toggle('small',p.scrollTop>40),{passive:true}));
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]'); if(!a)return;
+  if(a.hasAttribute('data-top')){e.preventDefault();panels[current].scrollTo({top:0,behavior:'smooth'});return;}
+  const i=ids.indexOf(a.hash); if(i>=0){e.preventDefault();go(i);}
+});
+const start=Math.max(0,ids.indexOf(location.hash));
+addEventListener('resize',()=>go(current,false));
+
+let favs=[];
+try{const v=JSON.parse(localStorage.getItem('av-favoris'));if(Array.isArray(v))favs=v;}catch(e){}
+const dlg=$('#detail'), heart=$('#d-fav'), zoom=$('.zoom');
+let shown;
+function card(w,label){
+  const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label',label+w.titre);
+  const img=new Image(); img.src=w.src; img.alt=w.alt; b.append(img); return b;
+}
+function mark(){
+  const on=favs.includes(shown.id);
+  heart.setAttribute('aria-pressed',on);
+  heart.setAttribute('aria-label',on?'Retirer des favoris':'Ajouter aux favoris');
+}
+function renderFavs(){
+  const list=W.filter(w=>favs.includes(w.id));
+  $('#favs').replaceChildren(...list.map(w=>{const b=card(w,'Voir ');b.onclick=()=>open(w);return b;}));
+  $('#vide').hidden=list.length>0;
+}
+function open(w){shown=w;$('#d-img').src=w.src;$('#d-img').alt=w.alt;$('#d-titre').textContent=w.titre;$('#d-note').textContent=w.note;zoom.classList.remove('on');mark();dlg.showModal();}
+heart.onclick=()=>{
+  favs=favs.includes(shown.id)?favs.filter(x=>x!==shown.id):[...favs,shown.id];
+  try{localStorage.setItem('av-favoris',JSON.stringify(favs));}catch(e){}
+  mark();renderFavs();
+};
+$('.close').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+$('#d-img').onclick=()=>zoom.classList.toggle('on');
+
+const stage=$('#stage'), ring=$('#ring'); let step;
+let angle=0, x0=null, a0=0, moved=false, radius=0;
+function turn(){
+  ring.style.transform=`translateZ(${-radius}px) rotateY(${angle}deg)`;
+  [...ring.children].forEach((c,i)=>{
+    const front=Math.abs(((i*step+angle)%360+540)%360-180)<step/2;
+    c.style.transform=`rotateY(${i*step}deg) translateZ(${radius+(front?30:0)}px) scale(${front?1.4:1})`;
+  });
+}
+function layout(){
+  const panel=stage.closest('.panel');
+  const top=stage.getBoundingClientRect().top-panel.getBoundingClientRect().top+panel.scrollTop;
+  const h=Math.max(panel.clientHeight-top-108,280);
+  const w=Math.round(Math.min((h-20)/(1.25*1.5),innerWidth*.5,460));
+  stage.style.setProperty('--w',w+'px'); stage.style.height=h+'px';
+  radius=Math.round((w/2+14)/Math.tan(Math.PI/Math.max(W.length,3)));
+  turn();
+}
+function build(){
+  step=360/(W.length||1); angle=0;
+  ring.replaceChildren(...W.map((w,i)=>{
+    const b=card(w,'Voir ');
+    const front=()=>((i*step+angle)%360+540)%360-180;
+    b.onclick=()=>{ if(moved)return; const d=front(); if(Math.abs(d)<1)open(w); else{angle-=d;turn();} };
+    b.onfocus=()=>{if(b.matches(':focus-visible')){angle-=front();turn();}stage.scrollLeft=0;};
+    return b;
+  }));
+  layout();
+}
+stage.onpointerdown=e=>{x0=e.clientX;a0=angle;moved=false;};
+stage.onpointermove=e=>{
+  if(x0===null)return;
+  const dx=e.clientX-x0;
+  if(!moved&&Math.abs(dx)>6){moved=true;stage.setPointerCapture(e.pointerId);ring.style.transition='none';}
+  if(moved){angle=a0+dx*.35;turn();}
+};
+stage.onpointerup=stage.onpointercancel=()=>{x0=null;ring.style.transition='';angle=Math.round(angle/step)*step;turn();};
+let rest;
+stage.addEventListener('wheel',e=>{
+  if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;
+  e.preventDefault();
+  ring.style.transition='none'; angle-=e.deltaX*.25; turn();
+  clearTimeout(rest);
+  rest=setTimeout(()=>{ring.style.transition='';angle=Math.round(angle/step)*step;turn();},140);
+},{passive:false});
+$$('[data-turn]').forEach(b=>b.onclick=()=>{angle-=step*b.dataset.turn;turn();});
+addEventListener('resize',layout);
+
+$('#contact-form').addEventListener('submit',e=>{e.preventDefault();$('#form-status').textContent='Démonstration : le message n’est pas envoyé pour le moment.';});
+$('#year').textContent=new Date().getFullYear();
+const dot=document.createElement('i'); dot.className='dot'; dot.setAttribute('aria-hidden','true'); bar.prepend(dot);
+function place(){
+  const a=links[current]; if(!a)return;
+  dot.style.width=a.offsetWidth+'px'; dot.style.height=a.offsetHeight+'px';
+  dot.style.transform=`translate(${a.offsetLeft}px,${a.offsetTop}px)`;
+}
+new MutationObserver(place).observe(bar,{subtree:true,attributeFilter:['aria-current','class']});
+const ro=new ResizeObserver(place); ro.observe(bar); links.forEach(a=>ro.observe(a));
+const heroImg=$('.hero-art img');
+const URL_='https://oqcwwmtohlrbyecnffkc.supabase.co', KEY='sb_publishable_RPy7fXBgHDpGfY8hbuSa0A_UzTUM-_z';
+let hero=null, session=null, loaded=false;
+const say=t=>$('#saved').textContent=t;
+async function api(path,{body,headers={},method}={},retry=true){
+  const raw=body instanceof Blob;
+  const r=await fetch(URL_+path,{method:method||(body?'POST':'GET'),body:body&&!raw?JSON.stringify(body):body,
+    headers:{apikey:KEY,...(session?{Authorization:'Bearer '+session.access_token}:{}),...(body?{'Content-Type':raw?body.type:'application/json'}:{}),...headers}});
+  if(r.status===401&&retry&&session){
+    session=await api('/auth/v1/token?grant_type=refresh_token',{body:{refresh_token:session.refresh_token}},false);
+    return api(path,{body,headers,method},false);
+  }
+  const t=await r.text(); let d=null; try{d=JSON.parse(t);}catch(e){}
+  if(!r.ok){const err=new Error(d?.msg||d?.message||d?.error_description||r.status);err.code=d?.error_code||d?.code;throw err;}
+  return d;
+}
+let queue=Promise.resolve();
+function save(){
+  if(!loaded){say('Liste en ligne non chargée : rechargez la page avant de modifier.');return;}
+  say('Enregistrement…');
+  queue=queue.then(async()=>{
+    try{await api('/rest/v1/site',{body:{id:1,data:{W,hero},updated_at:new Date().toISOString()},headers:{Prefer:'resolution=merge-duplicates'}});say('Enregistré en ligne.');}
+    catch(e){say('Échec de l’enregistrement. Reconnectez-vous puis réessayez.');}
+  });
+}
+async function shrink(file){
+  const img=await createImageBitmap(file), k=Math.min(1,1600/Math.max(img.width,img.height));
+  const c=document.createElement('canvas'); c.width=img.width*k; c.height=img.height*k;
+  const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height);
+  return new Promise(ok=>c.toBlob(ok,'image/jpeg',.85));
+}
+async function pick(input,done){
+  const f=input.files[0]; if(!f)return;
+  if(!loaded)return save();
+  say('Envoi de l’image…');
+  try{
+    const name=crypto.randomUUID()+'.jpg';
+    await api('/storage/v1/object/toiles/'+name,{body:await shrink(f)});
+    done(URL_+'/storage/v1/object/public/toiles/'+name);
+  }catch(e){say('Envoi impossible. Vérifiez le fichier et votre connexion.');return;}
+  input.value=''; refresh(); save();
+}
+function refresh(){
+  build(); renderFavs();
+  $('#list').replaceChildren(...W.map(w=>{
+    const li=document.createElement('li'), img=new Image(), t=document.createElement('input'), l=document.createElement('label'), f=document.createElement('input'), del=document.createElement('button');
+    img.src=w.src; img.alt='';
+    t.type='text'; t.value=w.titre; t.setAttribute('aria-label','Titre du tableau');
+    t.onchange=()=>{w.titre=w.alt=t.value.trim()||'Sans titre';refresh();save();};
+    l.className='button secondary'; l.textContent='Changer l’image';
+    f.type='file'; f.accept='image/*'; f.hidden=true; l.append(f);
+    f.onchange=()=>pick(f,src=>{w.src=src;w.note='';w.alt=w.titre;});
+    del.type='button'; del.className='button secondary'; del.textContent='Supprimer';
+    del.onclick=()=>{ if(del.textContent==='Supprimer'){del.textContent='Confirmer';return;} W=W.filter(x=>x!==w);refresh();save(); };
+    li.append(img,t,l,del); return li;
+  }));
+}
+$('#add').onchange=e=>pick(e.target,src=>{const titre=`Tableau n°${W.length+1}`;W.push({id:'t'+Date.now(),src,alt:titre,titre,note:''});});
+$('#hero-file').onchange=e=>pick(e.target,src=>{hero=heroImg.src=src;});
+const auth=$('#auth'), mode=$('#mode');
+let user=null;
+function show(on){mode.checked=on;document.body.classList.toggle('admin',on);$('#who').textContent=user?'Connecté : '+user:'';layout();}
+mode.onchange=()=>{
+  if(!mode.checked)return show(false);
+  if(user)return show(true);
+  mode.checked=false; $('#au-form').reset(); $('#au-msg').textContent=''; $('#au-titre').textContent='Espace admin'; auth.showModal();
+};
+const creds=()=>({email:$('#au-mail').value.trim().toLowerCase(),password:$('#au-pass').value});
+$('#au-form').onsubmit=async e=>{
+  e.preventDefault(); const msg=$('#au-msg'); msg.textContent='Connexion…';
+  try{
+    session=await api('/auth/v1/token?grant_type=password',{body:creds()});
+    if(!await api('/rest/v1/rpc/is_admin',{body:{}})){session=null;msg.textContent='Ce compte n’est pas autorisé comme admin.';return;}
+    user=session.user.email; auth.close(); show(true);
+  }catch(err){session=null;msg.textContent=err.code==='email_not_confirmed'?'Confirmez d’abord votre adresse avec l’e-mail reçu.':'Connexion impossible : vérifiez l’e-mail et le mot de passe.';}
+};
+$('#au-signup').onclick=async()=>{
+  if(!$('#au-form').reportValidity())return;
+  const msg=$('#au-msg'); msg.textContent='Création…';
+  try{await api('/auth/v1/signup',{body:creds()});msg.textContent='Vérifiez votre boîte e-mail pour confirmer, puis connectez-vous.';}
+  catch(err){msg.textContent='Création impossible : '+err.message;}
+};
+$('#au-cancel').onclick=()=>auth.close();
+$('#new-admin').onclick=async()=>{
+  const f=$('#new-mail'), email=f.value.trim().toLowerCase(); if(!email||!f.checkValidity()){say('Saisissez un e-mail valide.');return;}
+  try{await api('/rest/v1/admins',{body:{email}});f.value='';say(email+' est autorisé. Cette personne doit maintenant créer son compte.');}
+  catch(e){say(e.code==='23505'?'Cet e-mail est déjà autorisé.':'Ajout impossible.');}
+};
+$('#logout').onclick=async()=>{try{await api('/auth/v1/logout',{method:'POST'});}catch(e){}session=null;user=null;show(false);};
+refresh();
+(async()=>{
+  try{
+    const d=(await api('/rest/v1/site?id=eq.1&select=data'))[0]?.data;
+    loaded=true;
+    if(d){W=d.W;hero=d.hero;if(hero)heroImg.src=hero;refresh();}
+  }catch(e){say('Liste en ligne indisponible.');}
+})();
+</script>
+</body>
+</html>
