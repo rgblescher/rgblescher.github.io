@@ -536,15 +536,18 @@ body:not(.admin) .admin-only{display:none}
 #auth input{display:block;width:100%;padding:12px;font:inherit;border:1px solid var(--line);border-radius:12px}
 #new-mail{padding:10px;font:inherit;border:1px solid var(--line);border-radius:12px}
 .panel:not(:first-child) .section :is(h2,h3,p,.prose){max-width:none}
-#contact .container>*,#univers .container>*{max-width:none}
+#contact .container>*{max-width:none}
 .panel .section:not(.hero) :is(.prose,.lead,h2,.about-grid,.contact-grid,.gallery,form){max-width:none}
-.univ{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(24px,5vw,72px);align-items:start}
+.univ{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:48px;align-items:start}
+.univ>*{min-width:0}
+.panel>section{scroll-margin-top:calc(68px + env(safe-area-inset-top))}
 .univ figure{margin:0;text-align:center}
+.univ img{display:block}
 .univ img{width:100%;border-radius:24px;box-shadow:var(--shadow)}
 #univ-vide{margin:0 0 12px;aspect-ratio:4/5;display:grid;place-items:center;border:1px solid var(--line);border-radius:24px;background:#f4f7fb;color:var(--muted)}
 #univ-vide[hidden],.univ img[hidden]{display:none}
-.univ h2{margin-top:0}
-@media(max-width:800px){.univ{grid-template-columns:1fr}}
+.univ h2{margin-top:0;line-height:1.1}
+@media(max-width:800px){.univ{grid-template-columns:1fr;gap:24px}}
 #avatar{width:44px;height:44px;padding:0;border-radius:50%;corner-shape:round;border:1px solid var(--line);background:#e6ebf2;color:#47607f;display:grid;place-items:center;cursor:pointer}
 #avatar.on{background:#0a2240;color:#fff}
 #menu{position:fixed;inset:auto 16px auto auto;top:calc(76px + env(safe-area-inset-top));margin:0;width:260px;padding:14px;border-radius:22px;background:rgba(255,255,255,.94);color:var(--ink)}
