@@ -574,13 +574,19 @@ img{max-width:100%}
 .turn .button{min-height:40px;padding:6px 18px}
 #menu{top:58px;max-height:calc(100dvh - 66px);overflow:auto}
 }
+/* Univers */
 .panel:has(>#univers){padding:0}
-.panel>#univers.section{position:relative;height:100%;padding:0;scroll-margin-top:0}
-#univ-img,#univ-vide{width:100%;height:100%;margin:0}
-#univ-img{display:block;object-fit:cover}
-#univ-vide{display:grid;place-items:center;background:#f4f7fb;color:var(--muted)}
-#univ-img[hidden],#univ-vide[hidden]{display:none}
-.univ-admin{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);text-align:center}
+.panel>#univers.section{position:relative;min-height:100%;height:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:calc(88px + env(safe-area-inset-top)) clamp(22px,5vw,80px) calc(48px + env(safe-area-inset-bottom));scroll-margin-top:0;background:#fff;color:#0a2240}
+.univers-texte{width:min(100%,760px);margin:auto;text-align:center;font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif}
+.panel .section#univers h2{font-family:inherit;font-weight:400;font-size:clamp(2rem,4.7vw,4.2rem);line-height:1.08;letter-spacing:-.025em;margin:0 auto 30px}
+.univers-texte h2::after{content:"";display:block;width:52px;height:1px;background:#a18b68;margin:24px auto 0}
+.univers-texte p{text-align:left;font-size:clamp(1.15rem,1.8vw,1.55rem);font-weight:400;line-height:1.5;margin:0 auto 1em;color:#263b52;text-wrap:pretty}
+.univers-texte p:last-child{margin-bottom:0}
+@media(max-width:600px){
+  .panel>#univers.section{padding:calc(76px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
+  .panel .section#univers h2{font-size:clamp(1.8rem,8vw,2.4rem);margin-bottom:22px}
+  .univers-texte h2::after{margin-top:16px}
+}
 </style>
 </head>
 <body>
@@ -616,9 +622,14 @@ img{max-width:100%}
 <div class="stage" id="stage"><div class="ring" id="ring"></div></div>
 <div class="turn"><button type="button" class="button secondary" data-turn="-1">Précédente</button><button type="button" class="button secondary" data-turn="1">Suivante</button></div>
 </div></section></div><div class="panel"><section class="section" id="favoris"><div class="container"><h2>Favoris</h2>
-<p class="prose" id="vide">Aucune toile gardée pour l’instant. Ouvrez une toile et touchez le cœur.</p><div class="gallery" id="favs"></div></div></section></div><div class="panel"><section class="section" id="univers" aria-label="Univers">
-<img id="univ-img" alt="Photo de l’univers d’Annie Veilly" hidden><p id="univ-vide">Photo à venir</p>
-<div class="univ-admin admin-only"><label class="button">Choisir la photo<input type="file" id="univ-file" accept="image/*" hidden></label><p id="univ-msg" role="status"></p></div>
+<p class="prose" id="vide">Aucune toile gardée pour l’instant. Ouvrez une toile et touchez le cœur.</p><div class="gallery" id="favs"></div></div></section></div><div class="panel"><section class="section" id="univers" aria-labelledby="univers-titre">
+  <div class="univers-texte">
+    <h2 id="univers-titre">Annie Veilly - La métamorphose du regard</h2>
+    <p>Artiste peintre, Annie Veilly explore la transformation du regard à travers une œuvre en constante évolution.</p>
+    <p>Formée au pastel et au figuratif, elle a longtemps cherché à capter la réalité des formes et la subtilité de la lumière, avant d'ouvrir son travail à une expression plus libre et personnelle.</p>
+    <p>Aujourd'hui, son univers s'organise autour de la couleur, du rythme et du graphisme. La carte à jouer, motif universel et intemporel, devient dans ses œuvres un terrain d'exploration plastique et symbolique, évoquant à fois mémoire collective, jeu et lien entre les générations.</p>
+    <p>Entre figuration et abstraction, Annie Veilly propose une peinture vivante et structurée, où chaque composition invite le regard à se transformer et à s'approprier l'image.</p>
+  </div>
 </section></div><div class="panel"><section class="section" id="contact">
       <div class="container contact-grid">
         <div>
@@ -769,8 +780,8 @@ const ro=new ResizeObserver(place); ro.observe(bar); links.forEach(a=>ro.observe
 const heroImg=$('.hero-art img');
 const URL_='https://oqcwwmtohlrbyecnffkc.supabase.co', KEY='sb_publishable_RPy7fXBgHDpGfY8hbuSa0A_UzTUM-_z';
 let hero=null, photo=null, session=null, loaded=false;
-const say=t=>$('#saved').textContent=$('#univ-msg').textContent=t;
-function showPhoto(){const i=$('#univ-img');if(photo)i.src=photo;i.hidden=!photo;$('#univ-vide').hidden=!!photo;}
+const say=t=>$('#saved').textContent=t;
+
 async function api(path,{body,headers={},method}={},retry=true){
   const raw=body instanceof Blob;
   const r=await fetch(URL_+path,{method:method||(body?'POST':'GET'),body:body&&!raw?JSON.stringify(body):body,
@@ -827,7 +838,7 @@ function refresh(){
 }
 $('#add').onchange=e=>pick(e.target,src=>{const titre=`Tableau n°${W.length+1}`;W.push({id:'t'+Date.now(),src,alt:titre,titre,note:''});});
 $('#hero-file').onchange=e=>pick(e.target,src=>{hero=heroImg.src=src;});
-$('#univ-file').onchange=e=>pick(e.target,src=>{photo=src;showPhoto();});
+
 const auth=$('#auth'), mode=$('#mode'), menu=$('#menu');
 let user=null, admin=false, task='login';
 function show(on){mode.checked=on;document.body.classList.toggle('admin',on);$('#who').textContent=user?'Connecté : '+user:'';layout();}
@@ -877,11 +888,10 @@ refresh();
   try{
     const d=(await api('/rest/v1/site?id=eq.1&select=data'))[0]?.data;
     loaded=true;
-    if(d){W=d.W;hero=d.hero;photo=d.photo;showPhoto();if(hero)heroImg.src=hero;refresh();}
+    if(d){W=d.W;hero=d.hero;photo=d.photo;if(hero)heroImg.src=hero;refresh();}
   }catch(e){say('Liste en ligne indisponible.');}
 })();
 go(start,false);active(start);
 </script>
 </body>
 </html>
-[AB22BCEE-B00C-457A-B670-1FDFB32C3130-annieveilly.html](https://github.com/user-attachments/files/36843441/AB22BCEE-B00C-457A-B670-1FDFB32C3130-annieveilly.html)
