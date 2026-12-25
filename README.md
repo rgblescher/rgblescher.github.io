@@ -6,17 +6,8 @@
   <title>Annie Veilly — Artiste peintre</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Jost:wght@300;400&display=swap">
   <style>
-:root {
-  --paper: #f5f1ea;
-  --ink: #20201e;
-  --muted: #66625c;
-  --accent: #b44b36;
-  --accent-dark: #8f3528;
-  --line: #d8d0c4;
-  --white: #fffdf9;
-  --radius: 18px;
-  --shadow: 0 18px 50px rgba(32, 32, 30, 0.12);
-}
+:root{--paper:#fff;--ink:#0a2240;--muted:#47607f;--accent:#2c8cbf;--accent-dark:#184f7a;--line:rgba(24,79,122,.18);--white:#fff;--radius:4px;--shadow:0 20px 50px rgba(10,34,64,.14);color-scheme:light;--rail:92px}
+
 
 * {
   box-sizing: border-box;
@@ -42,11 +33,7 @@ img {
 a {
   color: inherit;
 }
-
-.container {
-  width: min(1120px, calc(100% - 40px));
-  margin-inline: auto;
-}
+  .container{width:calc(100% - clamp(32px,5vw,96px));max-width:none;margin-inline:auto}
 
 .skip-link {
   position: absolute;
@@ -429,14 +416,12 @@ footer {
 }
 
 
-html,body{height:100%;overflow:hidden}
 .glass{background:rgba(255,253,249,.68);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.7);box-shadow:var(--shadow)}
-.site-header{position:fixed;left:calc(92px + env(safe-area-inset-left));right:0;padding-top:env(safe-area-inset-top)}
+.site-header{position:fixed;left:calc(var(--rail) + env(safe-area-inset-left));right:0;padding-top:env(safe-area-inset-top)}
 .nav{min-height:68px}
-.pager{height:100vh;height:100dvh;margin-left:calc(92px + env(safe-area-inset-left));overflow-x:hidden;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+.pager{position:fixed;top:0;bottom:0;right:0;left:calc(var(--rail) + env(safe-area-inset-left));overflow-x:hidden;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
 .pager::-webkit-scrollbar{display:none}
 .panel{height:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;padding:calc(68px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom))}
-.panel .container{width:min(1120px,calc(100% - 32px))}
 .panel .section{border:0;padding:48px 0;background:none}
 .tabs{position:fixed;z-index:8;left:calc(8px + env(safe-area-inset-left));top:calc(8px + env(safe-area-inset-top));bottom:calc(8px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;gap:10px;padding:6px;border-radius:999px;width:76px;transition:width .3s}
 .tabs a{display:flex;flex-direction:column;align-items:center;padding:12px 0;border-radius:999px;text-decoration:none;font-size:.7rem;color:var(--muted);transition:.3s}
@@ -476,7 +461,6 @@ dialog[open]{animation:in .3s}
 @keyframes out{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){#intro{display:none}*{animation:none!important;transition:none!important}}
 
-:root{--paper:#050819;--ink:#f4f7fb;--white:#0a2240;--muted:#a9bcd3;--accent:#2c8cbf;--accent-dark:#184f7a;--line:rgba(44,140,191,.3);--radius:4px;--shadow:0 30px 80px rgba(0,0,0,.5);color-scheme:dark}
 body{font-family:Jost,system-ui,sans-serif;font-weight:300;background:radial-gradient(90% 70% at 80% 0,#0a2240,#050819 70%) fixed #050819}
 h1,h2,.brand,.meta h3,#intro{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300}
 .brand{font-size:1.7rem}.brand span{font-family:Jost,sans-serif;text-transform:none;letter-spacing:.06em}
@@ -497,7 +481,6 @@ dialog{border-radius:6px}
 dialog::backdrop{background:rgba(5,9,20,.82)}
 .close{color:#f4f7fb}
 
-:root{--paper:#fff;--ink:#0a2240;--white:#fff;--muted:#47607f;--line:rgba(24,79,122,.18);--shadow:0 20px 50px rgba(10,34,64,.14);color-scheme:light}
 body{background:#fff}
 #intro{background:#fff}
 .glass{background:rgba(244,247,251,.72);border-color:rgba(24,79,122,.14)}
@@ -552,10 +535,8 @@ body:not(.admin) .admin-only{display:none}
 #auth label{display:block;margin-bottom:14px}
 #auth input{display:block;width:100%;padding:12px;font:inherit;border:1px solid var(--line);border-radius:12px}
 #new-mail{padding:10px;font:inherit;border:1px solid var(--line);border-radius:12px}
-.panel .container,.panel:not(:first-child) .container,.site-header .container{width:calc(100% - clamp(32px,5vw,96px));max-width:none}
 .panel:not(:first-child) .section :is(h2,h3,p,.prose){max-width:none}
 #contact .container>*,#univers .container>*{max-width:none}
-.container,.panel .container,.panel footer .container{width:calc(100% - 48px);max-width:none}
 .panel .section:not(.hero) :is(.prose,.lead,h2,.about-grid,.contact-grid,.gallery,form){max-width:none}
 .univ{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(24px,5vw,72px);align-items:start}
 .univ figure{margin:0;text-align:center}
@@ -576,12 +557,10 @@ img{max-width:100%}
 .hero h1,h2{overflow-wrap:break-word}
 .tabs{overflow:hidden}
 @media(max-width:600px){
-.site-header{left:calc(68px + env(safe-area-inset-left))}
-.pager{margin-left:calc(68px + env(safe-area-inset-left))}
+:root{--rail:68px}
 .tabs{left:calc(5px + env(safe-area-inset-left));width:58px;padding:4px}
 .tabs.small{width:52px}
 .tabs a{height:50px;font-size:.62rem}
-.panel .container,.container{width:calc(100% - 28px)}
 .panel .section h2{font-size:clamp(1.6rem,8vw,2.2rem)}
 .hero h1{font-size:clamp(1.6rem,7.5vw,2.2rem)}
 .hero .actions .button{width:100%}
@@ -904,6 +883,7 @@ refresh();
     if(d){W=d.W;hero=d.hero;photo=d.photo;showPhoto();if(hero)heroImg.src=hero;refresh();}
   }catch(e){say('Liste en ligne indisponible.');}
 })();
+go(start,false);active(start);
 </script>
 </body>
 </html>
