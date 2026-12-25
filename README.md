@@ -538,16 +538,7 @@ body:not(.admin) .admin-only{display:none}
 .panel:not(:first-child) .section :is(h2,h3,p,.prose){max-width:none}
 #contact .container>*{max-width:none}
 .panel .section:not(.hero) :is(.prose,.lead,h2,.about-grid,.contact-grid,.gallery,form){max-width:none}
-.univ{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:48px;align-items:start}
-.univ>*{min-width:0}
 .panel>section{scroll-margin-top:calc(68px + env(safe-area-inset-top))}
-.univ figure{margin:0;text-align:center}
-.univ img{display:block}
-.univ img{width:100%;border-radius:24px;box-shadow:var(--shadow)}
-#univ-vide{margin:0 0 12px;aspect-ratio:4/5;display:grid;place-items:center;border:1px solid var(--line);border-radius:24px;background:#f4f7fb;color:var(--muted)}
-#univ-vide[hidden],.univ img[hidden]{display:none}
-.univ h2{margin-top:0;line-height:1.1}
-@media(max-width:800px){.univ{grid-template-columns:1fr;gap:24px}}
 #avatar{width:44px;height:44px;padding:0;border-radius:50%;corner-shape:round;border:1px solid var(--line);background:#e6ebf2;color:#47607f;display:grid;place-items:center;cursor:pointer}
 #avatar.on{background:#0a2240;color:#fff}
 #menu{position:fixed;inset:auto 16px auto auto;top:calc(76px + env(safe-area-inset-top));margin:0;width:260px;padding:14px;border-radius:22px;background:rgba(255,255,255,.94);color:var(--ink)}
@@ -583,6 +574,13 @@ img{max-width:100%}
 .turn .button{min-height:40px;padding:6px 18px}
 #menu{top:58px;max-height:calc(100dvh - 66px);overflow:auto}
 }
+.panel:has(>#univers){padding:0}
+.panel>#univers.section{position:relative;height:100%;padding:0;scroll-margin-top:0}
+#univ-img,#univ-vide{width:100%;height:100%;margin:0}
+#univ-img{display:block;object-fit:cover}
+#univ-vide{display:grid;place-items:center;background:#f4f7fb;color:var(--muted)}
+#univ-img[hidden],#univ-vide[hidden]{display:none}
+.univ-admin{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);text-align:center}
 </style>
 </head>
 <body>
@@ -618,14 +616,10 @@ img{max-width:100%}
 <div class="stage" id="stage"><div class="ring" id="ring"></div></div>
 <div class="turn"><button type="button" class="button secondary" data-turn="-1">Précédente</button><button type="button" class="button secondary" data-turn="1">Suivante</button></div>
 </div></section></div><div class="panel"><section class="section" id="favoris"><div class="container"><h2>Favoris</h2>
-<p class="prose" id="vide">Aucune toile gardée pour l’instant. Ouvrez une toile et touchez le cœur.</p><div class="gallery" id="favs"></div></div></section></div><div class="panel"><section class="section" id="univers"><div class="container univ">
-<figure><img id="univ-img" alt="Photo de l’univers d’Annie Veilly" hidden><p id="univ-vide">Photo à venir</p>
-<label class="button admin-only">Choisir la photo<input type="file" id="univ-file" accept="image/*" hidden></label><p class="admin-only" id="univ-msg" role="status"></p></figure>
-<div><h2>Annie Veilly – La métamorphose du regard</h2>
-<p>Artiste peintre, Annie Veilly explore la transformation du regard à travers une œuvre en constante évolution. Formée au pastel et au figuratif, elle a longtemps cherché à capter la réalité des formes et la subtilité de la lumière, avant d’ouvrir son travail à une expression plus libre et personnelle.</p>
-<p>Aujourd’hui, son univers s’organise autour de la couleur, du rythme et du graphisme. La carte à jouer, motif universel et intemporel, devient dans ses œuvres un terrain d’exploration plastique et symbolique, évoquant à la fois mémoire collective, jeu et lien entre les générations.</p>
-<p>Entre figuration et abstraction, Annie Veilly propose une peinture vivante et structurée, où chaque composition invite le regard à se transformer et à s’approprier l’image.</p></div>
-</div></section></div><div class="panel"><section class="section" id="contact">
+<p class="prose" id="vide">Aucune toile gardée pour l’instant. Ouvrez une toile et touchez le cœur.</p><div class="gallery" id="favs"></div></div></section></div><div class="panel"><section class="section" id="univers" aria-label="Univers">
+<img id="univ-img" alt="Photo de l’univers d’Annie Veilly" hidden><p id="univ-vide">Photo à venir</p>
+<div class="univ-admin admin-only"><label class="button">Choisir la photo<input type="file" id="univ-file" accept="image/*" hidden></label><p id="univ-msg" role="status"></p></div>
+</section></div><div class="panel"><section class="section" id="contact">
       <div class="container contact-grid">
         <div>
           <p class="eyebrow">Contact</p>
