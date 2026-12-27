@@ -681,6 +681,10 @@ a.button,.tabs a{text-decoration:none}.hero .actions a{position:relative;overflo
 #detail .meta>div{display:contents}#detail .meta br{display:none}
 #detail .meta h3,#d-note{grid-column:1}#d-fav{grid-column:2;grid-row:1;justify-self:end}
 #d-prix{grid-column:1;grid-row:3;margin:0;align-self:center}#d-buy{grid-row:3;align-self:center}
+#contact .contact-grid{grid-template-columns:minmax(0,1fr);justify-items:center;gap:28px}
+#contact .contact-grid>*{width:100%;max-width:640px;min-width:0;margin-inline:auto}
+#contact .contact-grid>div:first-child{text-align:center}
+#c-photo{margin:16px auto}#contact .social{justify-content:center}#contact .liens{text-align:left}
 </style>
 </head>
 <body>
