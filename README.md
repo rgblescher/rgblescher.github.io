@@ -1,6 +1,8 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Jp4LrLSIg59FmX+5cuxpDaHQVpPj/zpa1BD6PH1kV/8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://oqcwwmtohlrbyecnffkc.supabase.co; connect-src https://oqcwwmtohlrbyecnffkc.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Portfolio d’Annie Veilly, artiste peintre.">
   <title>Annie Veilly — Artiste peintre</title>
@@ -583,16 +585,16 @@ img{max-width:100%}
 #favs button{height:var(--card-height);width:max-content;display:flex;align-items:center;justify-content:center}
 #favs button img{height:100%;width:auto;max-width:min(70vw,600px);aspect-ratio:auto;object-fit:contain}
 /* Univers */
-.panel:has(>#univers){padding:0}
-.panel>#univers.section{position:relative;min-height:100%;height:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:calc(88px + env(safe-area-inset-top)) clamp(22px,5vw,80px) calc(48px + env(safe-area-inset-bottom));scroll-margin-top:0;background:#fff;color:#0a2240}
+.panel:has(>#biographie){padding:0}
+.panel>#biographie.section{position:relative;min-height:100%;height:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:calc(88px + env(safe-area-inset-top)) clamp(22px,5vw,80px) calc(48px + env(safe-area-inset-bottom));scroll-margin-top:0;background:#fff;color:#0a2240}
 .univers-texte{width:min(100%,760px);margin:auto;text-align:center;font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif}
-.panel .section#univers h2{font-family:inherit;font-weight:400;font-size:clamp(2rem,4.7vw,4.2rem);line-height:1.08;letter-spacing:-.025em;margin:0 auto 30px}
+.panel .section#biographie h2{font-family:inherit;font-weight:400;font-size:clamp(2rem,4.7vw,4.2rem);line-height:1.08;letter-spacing:-.025em;margin:0 auto 30px}
 .univers-texte h2::after{content:"";display:block;width:52px;height:1px;background:#a18b68;margin:24px auto 0}
 .univers-texte p{text-align:left;font-size:clamp(1.15rem,1.8vw,1.55rem);font-weight:400;line-height:1.5;margin:0 auto 1em;color:#263b52;text-wrap:pretty}
 .univers-texte p:last-child{margin-bottom:0}
 @media(max-width:600px){
-  .panel>#univers.section{padding:calc(76px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
-  .panel .section#univers h2{font-size:clamp(1.8rem,8vw,2.4rem);margin-bottom:22px}
+  .panel>#biographie.section{padding:calc(76px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
+  .panel .section#biographie h2{font-size:clamp(1.8rem,8vw,2.4rem);margin-bottom:22px}
   .univers-texte h2::after{margin-top:16px}
 }
 /* Nuances de bleu */
@@ -616,6 +618,69 @@ img{max-width:100%}
 .tabs.small a{width:min(100%,44px)}
 @media(max-width:600px){.tabs a{width:min(100%,50px)}}
 @media(max-height:520px){.tabs a{width:min(100%,46px)}}
+
+/* Ajouts */
+.tabs.glass,.tabs.small.glass{width:calc(var(--rail) + env(safe-area-inset-left));transition:width .35s ease}
+:root{--rail:64px}
+.tabs a,.tabs.small a{flex-direction:row;justify-content:flex-start;align-self:stretch;width:auto;height:50px;border-radius:25px;padding:0 0 0 15px;gap:14px;font-size:.95rem;white-space:nowrap;overflow:hidden}
+.tabs svg{flex:none}.tabs span,.tabs.small span{display:inline;max-height:none;opacity:0;transition:opacity .25s}
+.tabs.glass:has(:focus-visible){width:calc(210px + env(safe-area-inset-left))}
+.tabs:has(:focus-visible) span{opacity:1}
+@media(hover:hover){.tabs.glass:hover{width:calc(210px + env(safe-area-inset-left))}.tabs:hover span{opacity:1}}
+.tabs .dot{border-radius:25px;transition:width .35s}
+.panel:first-child{overflow:hidden}.panel:nth-child(2){position:relative;z-index:1;background:#fff;box-shadow:0 -18px 40px rgba(5,8,25,.25)}
+a.button,.tabs a{text-decoration:none}.hero .actions a{position:relative;overflow:hidden}
+.hero .actions a:active,.tabs a:active{transform:scale(.94)}
+.onde{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:#fff;pointer-events:none;animation:onde .6s ease-out forwards}
+@keyframes onde{from{opacity:.55}to{opacity:0;transform:scale(14)}}
+.ring button{overflow:visible}.prix{display:block;font-size:.85rem;color:#0a2240;white-space:nowrap}
+.ring .prix{position:absolute;top:calc(100% + 6px);left:0;right:0}
+#favs button{flex-direction:column;height:auto}#favs button img{height:var(--card-height)}
+#list input[aria-label=Prix]{flex:0 0 120px;min-width:0}#list input,#list select{padding:8px;font:inherit}
+#menu{transform-origin:top right}#menu:popover-open{animation:bulle .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes bulle{from{opacity:0;transform:scale(.1)}}
+#detail{width:min(760px,calc(100% - 24px));padding:20px;border:0;border-radius:28px;background:#fff;box-shadow:0 40px 90px rgba(5,8,25,.4)}
+#detail[open]{animation:monte .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes monte{from{opacity:0;transform:translateY(60px) scale(.9)}}
+#detail .zoom{background:#f4f7fb;border-radius:18px}#detail .zoom img{max-height:52dvh}
+.nav-d{display:flex;justify-content:center;gap:12px;margin-top:12px}
+#biographie .univers-texte h3{margin:1.6em 0 .6em;font-weight:600;font-size:1.6rem;text-align:left}
+#c-photo{width:180px;height:180px;object-fit:cover;border-radius:50%;margin:16px 0}
+.social{display:flex;gap:16px}
+.contact-form{border-radius:24px;box-shadow:var(--shadow);transition:transform .4s,box-shadow .4s;animation:monte .7s both}
+.contact-form:hover,.contact-form:focus-within{transform:translateY(-6px);box-shadow:0 30px 60px rgba(10,34,64,.22)}
+#c-photo[hidden]{display:none}
+/* Contact modernisé */
+#contact .contact-grid{gap:32px;align-items:start}
+.social a{padding:10px 18px;border:1px solid var(--line);border-radius:999px;text-decoration:none;transition:.25s}
+.social a:hover{background:#0a2240;color:#fff;transform:translateY(-2px)}
+#contact .contact-form{background:#fff;padding:clamp(20px,4vw,36px);border-radius:32px}
+#contact .contact-form>label[hidden]{display:none}
+#contact .contact-form :is(input:not([type=radio]),textarea){background:#f4f7fb;border:1px solid transparent;border-radius:16px;padding:14px 16px;transition:.25s}
+#contact .contact-form :is(input,textarea):focus{background:#fff;border-color:#306be9;outline:4px solid rgba(48,107,233,.15)}
+.choix{display:grid;position:relative;grid-template-columns:1fr 1fr;gap:4px;margin:0;padding:4px;border:0;border-radius:18px;}.choix label{background:#f4f7fb;border-radius:14px;padding:4px}
+.choix legend{float:left;width:100%;padding:0}.choix legend+label{clear:left}.choix legend{grid-column:1/-1;margin-bottom:8px}
+.contact-form .choix label{display:block;position:relative;text-align:center;cursor:pointer}
+.contact-form .choix input{position:absolute;opacity:0;width:1px}
+.choix span{display:block;padding:10px;border-radius:14px;transition:.25s}
+.choix input:checked+span{background:#306be9;color:#fff}
+.choix input:focus-visible+span{outline:2px solid #0a2240}
+#contact .contact-form .button{justify-self:stretch}
+.social a[hidden]{display:none}
+.liens label{display:grid;gap:6px;margin:0 0 12px}.liens input{width:100%;padding:12px;font:inherit;border:1px solid var(--line);border-radius:12px}
+.atelier{font-style:normal;margin:0 0 16px;color:var(--muted)}.social{flex-wrap:wrap}.social a{overflow-wrap:anywhere}
+.ring .prix{display:none}
+#favs .prix{display:block;padding:8px 4px 2px;font-size:1rem}
+#detail{overflow-x:hidden;scrollbar-width:none}#detail::-webkit-scrollbar,#detail .zoom::-webkit-scrollbar{display:none}#detail .zoom{scrollbar-width:none;max-height:48dvh}#detail .zoom img{max-height:48dvh}
+#detail .meta{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;margin-top:14px}
+#detail .meta h3{margin:0;font-weight:700;font-size:1.7rem}
+#d-prix{margin:4px 0 0;font-size:1.6rem;font-weight:400}
+#d-buy{grid-column:2;justify-self:end}
+#d-buy[hidden]{display:none}
+.pager{overflow:hidden;scroll-snap-type:none}.panel{overscroll-behavior:contain}
+#detail .meta>div{display:contents}#detail .meta br{display:none}
+#detail .meta h3,#d-note{grid-column:1}#d-fav{grid-column:2;grid-row:1;justify-self:end}
+#d-prix{grid-column:1;grid-row:3;margin:0;align-self:center}#d-buy{grid-row:3;align-self:center}
 </style>
 </head>
 <body>
@@ -644,27 +709,26 @@ img{max-width:100%}
 <label class="button secondary">Changer l’image d’accueil<input type="file" id="hero-file" accept="image/*" hidden></label>
 <p id="saved" role="status"></p><ul id="list"></ul></div>
 <div class="stage" id="stage"><div class="ring" id="ring"></div></div>
-<div class="turn"><button type="button" class="button secondary" data-turn="-1">Précédente</button><button type="button" class="button secondary" data-turn="1">Suivante</button></div>
+<div class="turn"><button type="button" class="button secondary" data-turn="-1" aria-label="Précédente">←</button><button type="button" class="button secondary" data-turn="1" aria-label="Suivante">→</button></div>
 </div></section></div><div class="panel"><section class="section" id="favoris"><div class="container"><h2>Favoris</h2>
-<p class="prose" id="vide">Aucune toile gardée pour l’instant. Ouvrez une toile et touchez le cœur.</p><div class="gallery" id="favs"></div></div></section></div><div class="panel"><section class="section" id="univers" aria-labelledby="univers-titre">
-  <div class="univers-texte">
-    <h2 id="univers-titre">Annie Veilly - La métamorphose du regard</h2>
-    <p>Artiste peintre, Annie Veilly explore la transformation du regard à travers une œuvre en constante évolution.</p>
-    <p>Formée au pastel et au figuratif, elle a longtemps cherché à capter la réalité des formes et la subtilité de la lumière, avant d'ouvrir son travail à une expression plus libre et personnelle.</p>
-    <p>Aujourd'hui, son univers s'organise autour de la couleur, du rythme et du graphisme. La carte à jouer, motif universel et intemporel, devient dans ses œuvres un terrain d'exploration plastique et symbolique, évoquant à fois mémoire collective, jeu et lien entre les générations.</p>
-    <p>Entre figuration et abstraction, Annie Veilly propose une peinture vivante et structurée, où chaque composition invite le regard à se transformer et à s'approprier l'image.</p>
-  </div>
-</section></div><div class="panel"><section class="section" id="contact">
+<p class="prose" id="vide">Aucune toile gardée pour l’instant. Ouvrez une toile et touchez le cœur.</p><div class="gallery" id="favs"></div></div></section></div><div class="panel"><section class="section" id="biographie"><div class="univers-texte"><h2>Annie Veilly – La métamorphose du regard</h2><p>Artiste peintre, Annie Veilly explore la transformation du regard à travers une œuvre en constante évolution.</p><p>Formée au pastel et au figuratif, elle a longtemps cherché à capter la réalité des formes et la subtilité de la lumière, avant d'ouvrir son travail à une expression plus libre et personnelle.</p><p>Aujourd'hui, son univers s'organise autour de la couleur, du rythme et du graphisme. La carte à jouer, motif universel et intemporel, devient dans ses œuvres un terrain d'exploration plastique et symbolique, évoquant à fois mémoire collective, jeu et lien entre les générations.</p><p>Entre figuration et abstraction, Annie Veilly propose une peinture vivante et structurée, où chaque composition invite le regard à se transformer et à s'approprier l'image.</p><p>Le travail d’Annie Veilly s’inscrit dans une démarche sensible et évolutive, où le regard porté sur le monde devient matière à transformation. Son œuvre raconte avant tout une trajectoire : celle d’un passage, d’une métamorphose intérieure qui se traduit sur la toile.</p><h3>De la douceur au prisme</h3><p>Son parcours artistique débute dans la délicatesse du pastel et l’exigence du figuratif. Pendant de nombreuses années, Annie Veilly s’attache à observer le réel avec précision, cherchant à en restituer la justesse des formes et la subtilité des lumières. Cette première période est marquée par une approche presque contemplative, où chaque détail compte, où la main suit fidèlement l’œil.</p><p>Mais peu à peu, une évolution s’opère. Le regard ne se contente plus de reproduire : il interprète, il fragmente, il recompose. La réalité devient un point de départ plutôt qu’une finalité. C’est là que naît le prisme, cette nouvelle manière de voir et de traduire le monde, où la couleur et la structure prennent leur autonomie.</p><h3>La carte à jouer : mémoire et symbole</h3><p>Au cœur de cette transformation apparaît un motif singulier : la carte à jouer. Objet universel et intemporel, elle traverse les époques et les cultures comme un véritable passeport sociétal. Elle évoque à la fois le jeu, la stratégie, le hasard, mais aussi les liens humains et les moments de partage.</p><p>Dans l’œuvre d’Annie Veilly, la carte devient un support de réinterprétation graphique. Elle est détournée, recomposée, enrichie de couleurs et de signes personnels. À travers elle, l’artiste interroge la mémoire collective tout en y inscrivant sa propre écriture.</p><h3>Couleur, rythme et écriture personnelle</h3><p>La couleur occupe désormais une place centrale dans son travail. Elle ne décrit plus seulement : elle structure, elle dynamise, elle donne le rythme. Les compositions d’Annie Veilly s’apparentent à des partitions visuelles, où formes et teintes dialoguent dans une tension maîtrisée.</p><p>Son graphisme, de plus en plus affirmé, témoigne d’une volonté de dépasser les codes traditionnels pour proposer une lecture ouverte, sensible et contemporaine. Chaque œuvre devient un espace d’interprétation, où le spectateur est invité à projeter sa propre expérience.</p><h3>Une œuvre entre mémoire et transformation</h3><p>À travers cette évolution, Annie Veilly construit une œuvre profondément personnelle, à la croisée du figuratif et de l’abstraction. Elle ne renie pas ses origines techniques, mais les dépasse pour explorer un langage plus libre, plus intérieur.</p><p>Sa démarche artistique peut ainsi être perçue comme une métamorphose du regard : un passage de la représentation à la perception, du visible à l’interprété, du réel à l’imaginaire structuré.</p></div></section></div><div class="panel"><section class="section" id="activites"><div class="container"><h2>Activités</h2><p class="prose">Les expositions et actualités seront bientôt annoncées ici.</p></div></section></div><div class="panel"><section class="section" id="contact">
       <div class="container contact-grid">
         <div>
           <p class="eyebrow">Contact</p>
           <h2>Échanger au sujet d’une œuvre</h2>
           <p class="prose">Pour toute question sur une œuvre ou pour échanger avec Annie Veilly, utilisez le formulaire ci-dessous.</p>
+<img id="c-photo" alt="Annie Veilly" hidden><label class="button admin-only">Changer la photo<input type="file" id="photo-file" accept="image/*" hidden></label>
+<address class="atelier">Atelier sur rendez-vous<br>83120 Sainte-Maxime</address>
+<p class="social"><a id="l-mail" hidden></a><a id="l-tel" hidden></a></p>
+<p class="social"><a id="l-insta" target="_blank" rel="noopener noreferrer" hidden>Instagram</a><a id="l-fb" target="_blank" rel="noopener noreferrer" hidden>Facebook</a></p>
+<div class="admin-only admin-box liens"><label>Lien Instagram<input type="url" id="u-insta" placeholder="https://www.instagram.com/…"></label><label>Lien Facebook<input type="url" id="u-fb" placeholder="https://www.facebook.com/…"></label><label>E-mail qui reçoit les messages<input type="email" id="u-mail"></label><label>Téléphone de contact<input type="tel" id="u-tel"></label><button type="button" class="button" id="u-save">Enregistrer</button><p id="u-msg" role="status"></p></div>
         </div>
         <form class="contact-form" id="contact-form">
           <label>Nom<input type="text" name="nom" required autocomplete="name"></label>
-          <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
-          <label>Message<textarea name="message" rows="5" required></textarea></label>
+          <fieldset class="choix"><legend>Comment vous recontacter ?</legend><label><input type="radio" name="via" value="email" checked><span>E-mail</span></label><label><input type="radio" name="via" value="tel"><span>Téléphone</span></label></fieldset>
+<label>Votre e-mail<input type="email" name="email" autocomplete="email" required></label>
+<label hidden>Votre téléphone<input type="tel" name="tel" autocomplete="tel" pattern="[0-9 +().\-]{8,}" disabled></label>
+<label>Message<textarea name="message" rows="5" required></textarea></label>
           <button class="button" type="submit">Envoyer le message</button>
           <p class="form-status" id="form-status" role="status"></p>
         </form>
@@ -674,9 +738,9 @@ img{max-width:100%}
       <p>© <span id="year"></span> Annie Veilly — Artiste peintre</p>
       <a href="#accueil" data-top>Haut de page</a>
     </div>
-  </footer></div></main><nav class="tabs glass" aria-label="Onglets"><a href="#accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Accueil</span></a><a href="#oeuvres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4"/></svg><span>Œuvres</span></a><a href="#favoris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.1-8 11-8 11z"/></svg><span>Favoris</span></a><a href="#univers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 6.5L21 12l-6.500 2.500L12 21l-2.500-6.500L3 12l6.500-2.500z"/></svg><span>Univers</span></a><a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><span>Contact</span></a></nav><dialog id="detail" class="glass" aria-labelledby="d-titre"><button type="button" class="close" aria-label="Fermer">×</button>
-<div class="zoom"><img id="d-img" alt=""></div><div class="meta"><div><h3 id="d-titre"></h3><small id="d-note"></small><br><small>Touchez l’image pour zoomer.</small></div>
-<button type="button" class="heart" id="d-fav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.1-8 11-8 11z"/></svg></button></div></dialog><div id="menu" popover class="glass"><p id="m-who">Non connecté</p>
+  </footer></div></main><nav class="tabs glass" aria-label="Onglets"><a href="#accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Accueil</span></a><a href="#oeuvres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4"/></svg><span>Œuvres</span></a><a href="#favoris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.1-8 11-8 11z"/></svg><span>Favoris</span></a><a href="#biographie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 6.5L21 12l-6.500 2.500L12 21l-2.500-6.500L3 12l6.500-2.500z"/></svg><span>Biographie</span></a><a href="#activites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg><span>Activités</span></a><a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><span>Contact</span></a></nav><dialog id="detail" class="glass" aria-labelledby="d-titre"><button type="button" class="close" aria-label="Fermer">×</button>
+<div class="zoom"><img id="d-img" alt=""></div><div class="meta"><div><h3 id="d-titre"></h3><small id="d-note"></small><p id="d-prix"></p></div>
+<button type="button" class="heart" id="d-fav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.1-8 11-8 11z"/></svg></button><button type="button" class="button" id="d-buy">Acheter</button></div></dialog><div id="menu" popover class="glass"><p id="m-who">Non connecté</p>
 <div id="m-out"><button type="button" id="m-login">Se connecter</button><button type="button" id="m-create">Créer un compte</button></div>
 <div id="m-in" hidden><label class="mode" id="m-admin">Mode admin<input type="checkbox" id="mode" role="switch"></label><button type="button" id="m-pass">Changer le mot de passe</button><button type="button" id="logout">Se déconnecter</button></div></div>
 <dialog id="auth" class="glass" aria-labelledby="au-titre"><form id="au-form">
@@ -704,7 +768,36 @@ function active(i){
   bar.classList.toggle('small',panels[i].scrollTop>40);
   history.replaceState(null,'',ids[i]);
 }
-function go(i,smooth=true){pager.scrollTo({top:i*pager.clientHeight,behavior:smooth&&!calm?'smooth':'auto'});}
+let anim=0, busy=false;
+function go(i,smooth=true){
+  cancelAnimationFrame(anim); busy=false;
+  const from=pager.scrollTop, to=i*pager.clientHeight;
+  if(!smooth||matchMedia('(prefers-reduced-motion: reduce)').matches||from===to){pager.scrollTop=to;return;}
+  busy=true; let t0;
+  const pas=t=>{t0??=t; const k=Math.min((t-t0)/1200,1); pager.scrollTop=from+(to-from)*(k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2); if(k<1)anim=requestAnimationFrame(pas);else busy=false;};
+  anim=requestAnimationFrame(pas);
+}
+const bords=()=>{const p=panels[current];return {haut:p.scrollTop<=1,bas:p.scrollTop+p.clientHeight>=p.scrollHeight-2};};
+function voisin(d){const i=current+d;if(!busy&&i>=0&&i<panels.length)go(i);}
+let depart=null;
+pager.addEventListener('touchstart',e=>{depart=e.touches.length===1&&!e.target.closest('textarea')?{x:e.touches[0].clientX,y:e.touches[0].clientY,...bords()}:null;},{passive:true});
+pager.addEventListener('touchend',e=>{
+  if(!depart)return; const dx=e.changedTouches[0].clientX-depart.x, dy=e.changedTouches[0].clientY-depart.y;
+  if(Math.abs(dy)>50&&Math.abs(dy)>Math.abs(dx)*1.2){if(dy<0&&depart.bas)voisin(1);else if(dy>0&&depart.haut)voisin(-1);}
+  depart=null;
+},{passive:true});
+let dernier=0;
+pager.addEventListener('wheel',e=>{
+  if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
+  const neuf=e.timeStamp-dernier>200; dernier=e.timeStamp;
+  const b=bords(), d=Math.sign(e.deltaY);
+  if(busy){e.preventDefault();return;}
+  if(d>0?b.bas:b.haut){e.preventDefault();if(neuf)voisin(d);}
+},{passive:false});
+addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea,select,dialog'))return;
+  const d={PageDown:1,PageUp:-1}[e.key]; if(d){e.preventDefault();voisin(d);}
+});
 pager.addEventListener('scroll',()=>active(Math.round(pager.scrollTop/pager.clientHeight)),{passive:true});
 panels.forEach(p=>p.addEventListener('scroll',()=>bar.classList.toggle('small',p.scrollTop>40),{passive:true}));
 document.addEventListener('click',e=>{
@@ -719,9 +812,10 @@ let favs=[];
 try{const v=JSON.parse(localStorage.getItem('av-favoris'));if(Array.isArray(v))favs=v;}catch(e){}
 const dlg=$('#detail'), heart=$('#d-fav'), zoom=$('.zoom');
 let shown;
+const price=w=>{if(w.statut==='vendu')return 'Vendu';const v=String(w.prix||'').trim();return [/^\d+([.,]\d+)?$/.test(v)?v+' €':v,w.statut==='reserve'?'Réservé':''].filter(Boolean).join(' · ');};
 function card(w,label){
   const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label',label+w.titre);
-  const img=new Image(); img.src=w.src; img.alt=w.alt; b.append(img); return b;
+  const img=new Image(); img.src=w.src; img.alt=w.alt; const p=document.createElement('span'); p.className='prix'; p.textContent=price(w); b.append(img,p); return b;
 }
 function mark(){
   const on=favs.includes(shown.id);
@@ -733,7 +827,12 @@ function renderFavs(){
   $('#favs').replaceChildren(...list.map(w=>{const b=card(w,'Voir ');b.onclick=()=>open(w);return b;}));
   $('#vide').hidden=list.length>0;
 }
-function open(w){shown=w;$('#d-img').src=w.src;$('#d-img').alt=w.alt;$('#d-titre').textContent=w.titre;$('#d-note').textContent=w.note;zoom.classList.remove('on');mark();dlg.showModal();}
+function open(w){shown=w;$('#d-img').src=w.src;$('#d-img').alt=w.alt;$('#d-titre').textContent=w.titre;$('#d-note').textContent=w.note;$('#d-prix').textContent=price(w);$('#d-buy').hidden=!!w.statut&&w.statut!=='vente';zoom.classList.remove('on');mark();if(!dlg.open){list=current===2?W.filter(x=>favs.includes(x.id)):W;dlg.showModal();}}
+let list=W;
+function slide(d){const a=list[(list.indexOf(shown)+d+list.length)%list.length];open(a);$('#d-img').animate([{opacity:0,transform:`translateX(${d*40}px)`},{opacity:1,transform:'none'}],{duration:calm?0:350,easing:'ease-out'});}
+$$('[data-d]').forEach(b=>b.onclick=()=>slide(+b.dataset.d));
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')slide(-1);if(e.key==='ArrowRight')slide(1);});
+$('#d-buy').onclick=()=>{dlg.close();go(ids.indexOf('#contact'));$('#contact-form [name=message]').value=`Bonjour, je souhaite acheter « ${shown.titre} » ${price(shown)?' ('+price(shown)+')':''}.`;};
 heart.onclick=()=>{
   favs=favs.includes(shown.id)?favs.filter(x=>x!==shown.id):[...favs,shown.id];
   try{localStorage.setItem('av-favoris',JSON.stringify(favs));}catch(e){}
@@ -817,19 +916,34 @@ $$('[data-turn]').forEach(b=>b.onclick=()=>{
 });
 addEventListener('resize',layout);
 
-$('#contact-form').addEventListener('submit',e=>{e.preventDefault();$('#form-status').textContent='L’envoi du message est actuellement indisponible.';});
+$$('[name=via]').forEach(r=>r.onchange=()=>['email','tel'].forEach(n=>{
+  const c=$(`#contact-form [name=${n}]`), on=n===r.value;
+  c.disabled=!on; c.required=on; c.parentElement.hidden=!on; if(!on)c.value='';
+}));
+$('#contact-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const d=new FormData(e.target), out=$('#form-status');
+  const texte=`${d.get('message')}\n\n${d.get('nom')}\n${d.get('email')||d.get('tel')||''}`;
+  if(social.mail){location.href=`mailto:${encodeURIComponent(social.mail).replace('%40','@')}?subject=${encodeURIComponent('Message depuis le site')}&body=${encodeURIComponent(texte)}`;out.textContent='Votre messagerie s’ouvre : appuyez sur Envoyer pour transmettre le message.';}
+  else if(social.tel){location.href=`sms:${social.tel.replace(/[^0-9+]/g,'')}?&body=${encodeURIComponent(texte)}`;out.textContent='Votre application SMS s’ouvre : appuyez sur Envoyer.';}
+  else out.textContent='L’envoi du message est actuellement indisponible.';
+});
 $('#year').textContent=new Date().getFullYear();
 const dot=document.createElement('i'); dot.className='dot'; dot.setAttribute('aria-hidden','true'); bar.prepend(dot);
+let lastY=null;
 function place(){
   const a=links[current]; if(!a)return;
-  dot.style.width=a.offsetWidth+'px'; dot.style.height=a.offsetHeight+'px';
-  dot.style.transform=`translate(${a.offsetLeft}px,${a.offsetTop}px)`;
+  const y=a.offsetTop, h=a.offsetHeight, from=lastY; lastY=y;
+  Object.assign(dot.style,{width:a.offsetWidth+'px',height:h+'px',transform:`translate(${a.offsetLeft}px,${y}px)`});
+  if(from===null||from===y||calm)return;
+  const x=a.offsetLeft, d=Math.abs(y-from);
+  dot.animate([{transform:`translate(${x}px,${from}px)`,height:h+'px'},{transform:`translate(${x}px,${Math.min(y,from)+d*.1}px)`,height:h+d*.8+'px',offset:.5},{transform:`translate(${x}px,${y}px)`,height:h+'px'}],{duration:650,easing:'ease-in-out'});
 }
 new MutationObserver(place).observe(bar,{subtree:true,attributeFilter:['aria-current','class']});
 const ro=new ResizeObserver(place); ro.observe(bar); links.forEach(a=>ro.observe(a));
 const heroImg=$('.hero-art img');
 const URL_='https://oqcwwmtohlrbyecnffkc.supabase.co', KEY='sb_publishable_RPy7fXBgHDpGfY8hbuSa0A_UzTUM-_z';
-let hero=null, photo=null, session=null, loaded=false;
+let social={}, hero=null, photo=null, session=null, loaded=false;
 const say=t=>$('#saved').textContent=t;
 
 async function api(path,{body,headers={},method}={},retry=true){
@@ -850,7 +964,7 @@ function save(){
   if(!loaded){say('Liste en ligne non chargée : rechargez la page avant de modifier.');return;}
   say('Enregistrement…');
   queue=queue.then(async()=>{
-    try{await api('/rest/v1/site',{body:{id:1,data:{W,hero,photo},updated_at:new Date().toISOString()},headers:{Prefer:'resolution=merge-duplicates'}});say('Enregistré en ligne.');}
+    try{await api('/rest/v1/site',{body:{id:1,data:{W,hero,photo,social},updated_at:new Date().toISOString()},headers:{Prefer:'resolution=merge-duplicates'}});say('Enregistré en ligne.');}
     catch(e){say('Échec de l’enregistrement. Reconnectez-vous puis réessayez.');}
   });
 }
@@ -883,12 +997,33 @@ function refresh(){
     f.onchange=()=>pick(f,src=>{w.src=src;w.note='';w.alt=w.titre;});
     del.type='button'; del.className='button secondary'; del.textContent='Supprimer';
     del.onclick=()=>{ if(del.textContent==='Supprimer'){del.textContent='Confirmer';return;} W=W.filter(x=>x!==w);refresh();save(); };
-    li.append(img,t,l,del); return li;
+    const px=document.createElement('input'), st=document.createElement('select');
+    px.type='text'; px.maxLength=40; px.value=w.prix||''; px.placeholder='Prix'; px.setAttribute('aria-label','Prix');
+    px.onchange=()=>{w.prix=px.value;refresh();save();};
+    st.append(new Option('À vendre','vente'),new Option('Réservé','reserve'),new Option('Vendu','vendu')); st.value=w.statut||'vente'; st.setAttribute('aria-label','Statut');
+    st.onchange=()=>{w.statut=st.value;refresh();save();};
+    li.append(img,t,px,st,l,del); return li;
   }));
 }
 $('#add').onchange=e=>pick(e.target,src=>{const titre=`Tableau n°${W.length+1}`;W.push({id:'t'+Date.now(),src,alt:titre,titre,note:''});});
 $('#hero-file').onchange=e=>pick(e.target,src=>{hero=heroImg.src=src;});
 
+function showPhoto(){const p=$('#c-photo');p.hidden=!photo;if(photo)p.src=photo;}
+$('#photo-file').onchange=e=>pick(e.target,src=>{photo=src;showPhoto();});
+const sites={insta:'instagram.com',fb:'facebook.com'};
+function valid(u,d){try{const x=new URL(u);return x.protocol==='https:'&&(x.hostname===d||x.hostname.endsWith('.'+d));}catch(e){return false;}}
+function showLinks(){for(const k in sites){const a=$('#l-'+k), u=social[k]||'', ok=valid(u,sites[k]);a.hidden=!ok;ok?a.href=u:a.removeAttribute('href');$('#u-'+k).value=u;}
+  for(const [k,pre] of [['mail','mailto:'],['tel','tel:']]){const a=$('#l-'+k), v=social[k]||'';a.hidden=!v;a.textContent=v;v?a.href=pre+(k==='tel'?v.replace(/[^0-9+]/g,''):v):a.removeAttribute('href');$('#u-'+k).value=v;}
+}
+$('#u-save').onclick=()=>{
+  const m=$('#u-msg'), next={};
+  for(const k in sites){const u=$('#u-'+k).value.trim();if(u&&!valid(u,sites[k])){m.textContent=`Lien refusé : il doit commencer par https:// et mener à ${sites[k]}.`;return;}next[k]=u;}
+  const mel=$('#u-mail'), num=$('#u-tel').value.trim();
+  if(!mel.checkValidity()||(num&&!/^[0-9 +().-]{8,20}$/.test(num))){m.textContent='E-mail ou téléphone non valide.';return;}
+  next.mail=mel.value.trim();next.tel=num;
+  if(!loaded){m.textContent='Site non chargé : rechargez la page.';return;}
+  social=next;showLinks();save();m.textContent='Enregistrement…';queue.then(()=>m.textContent=$('#saved').textContent);
+};
 const auth=$('#auth'), mode=$('#mode'), menu=$('#menu');
 let user=null, admin=false, task='login';
 function show(on){mode.checked=on;document.body.classList.toggle('admin',on);$('#who').textContent=user?'Connecté : '+user:'';layout();}
@@ -897,7 +1032,7 @@ function account(){
   $('#m-out').hidden=!!user; $('#m-in').hidden=!user; $('#m-admin').hidden=!admin;
   $('#avatar').classList.toggle('on',!!user);
 }
-function keep(){try{session?localStorage.setItem('av-session',session.refresh_token):localStorage.removeItem('av-session');}catch(e){}}
+function keep(){try{session?sessionStorage.setItem('av-session',session.refresh_token):sessionStorage.removeItem('av-session');}catch(e){}}
 async function enter(){keep();admin=await api('/rest/v1/rpc/is_admin',{body:{}});user=session.user.email;account();}
 function ask(t){
   task=t; menu.hidePopover(); $('#au-form').reset(); $('#au-msg').textContent='';
@@ -906,6 +1041,8 @@ function ask(t){
   $('#au-mail').disabled=t==='pass'; $('#au-mail').parentElement.hidden=t==='pass';
   $('#au-pass').autocomplete=t==='login'?'current-password':'new-password';
   auth.showModal();
+  const a=$('#avatar').getBoundingClientRect(), r=auth.getBoundingClientRect();
+  auth.animate([{opacity:0,transform:`translate(${a.x+a.width/2-r.x-r.width/2}px,${a.y+a.height/2-r.y-r.height/2}px) scale(.08)`},{opacity:1,transform:'none'}],{duration:calm?0:450,easing:'cubic-bezier(.2,.8,.2,1)'});
 }
 $('#m-login').onclick=()=>ask('login');
 $('#m-create').onclick=()=>ask('create');
@@ -920,8 +1057,9 @@ $('#au-form').onsubmit=async e=>{
     else{session=await api('/auth/v1/token?grant_type=password',{body:creds});await enter();auth.close();if(admin)show(true);}
   }catch(err){msg.textContent=err.code==='email_not_confirmed'?'Confirmez d’abord votre adresse avec l’e-mail reçu.':task==='login'?'Connexion impossible : vérifiez l’e-mail et le mot de passe.':'Impossible : '+err.message;}
 };
+try{localStorage.removeItem('av-session');}catch(e){}
 (async()=>{
-  let t; try{t=localStorage.getItem('av-session');}catch(e){}
+  let t; try{t=sessionStorage.getItem('av-session');}catch(e){}
   if(!t)return;
   try{session=await api('/auth/v1/token?grant_type=refresh_token',{body:{refresh_token:t}});await enter();}
   catch(e){session=null;keep();}
@@ -938,9 +1076,15 @@ refresh();
   try{
     const d=(await api('/rest/v1/site?id=eq.1&select=data'))[0]?.data;
     loaded=true;
-    if(d){W=d.W;hero=d.hero;photo=d.photo;if(hero)heroImg.src=hero;refresh();}
+    if(d){W=d.W;hero=d.hero;photo=d.photo;social=d.social||{};showLinks();if(hero)heroImg.src=hero;showPhoto();refresh();}
   }catch(e){say('Liste en ligne indisponible.');}
 })();
+const home=$('#accueil');
+pager.addEventListener('scroll',()=>{home.style.transform=calm?'':`translateY(${Math.min(pager.scrollTop,pager.clientHeight)*.5}px)`;},{passive:true});
+$$('.hero .actions a,.tabs a[href="#accueil"],.tabs a[href="#oeuvres"],.tabs a[href="#contact"]').forEach(el=>el.addEventListener('pointerdown',e=>{
+  if(calm)return; const r=el.getBoundingClientRect(), o=document.createElement('i'); o.className='onde';
+  o.style.left=e.clientX-r.left+'px'; o.style.top=e.clientY-r.top+'px'; el.append(o); setTimeout(()=>o.remove(),600);
+}));
 go(start,false);active(start);
 </script>
 </body>
