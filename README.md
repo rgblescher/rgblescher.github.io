@@ -752,7 +752,7 @@ a.button,.tabs a{text-decoration:none}.hero .actions a{position:relative;overflo
   </footer></div></main><nav class="tabs glass" aria-label="Onglets"><a href="#accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Accueil</span></a><a href="#oeuvres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4"/></svg><span>Œuvres</span></a><a href="#favoris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.1-8 11-8 11z"/></svg><span>Favoris</span></a><a href="#biographie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 6.5L21 12l-6.500 2.500L12 21l-2.500-6.500L3 12l6.500-2.500z"/></svg><span>Biographie</span></a><a href="#activites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg><span>Activités</span></a><a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><span>Contact</span></a></nav><dialog id="detail" class="glass" aria-labelledby="d-titre"><button type="button" class="close" aria-label="Fermer">×</button>
 <div class="zoom"><img id="d-img" alt=""></div><div class="meta"><div><h3 id="d-titre"></h3><small id="d-note"></small><p id="d-prix"></p></div>
 <button type="button" class="heart" id="d-fav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.1-8 11-8 11z"/></svg></button><button type="button" class="button" id="d-buy">Demander cette toile</button><p class="info" style="grid-column:1/-1">Prix en euros, hors frais de livraison éventuels. Aucune commande ni paiement en ligne. </p></div></dialog><div id="menu" popover class="glass"><p id="m-who">Non connecté</p>
-<div id="m-out"><button type="button" id="m-login">Se connecter</button><button type="button" id="m-create">Créer un compte administrateur</button></div>
+<div id="m-out"><button type="button" id="m-login">Se connecter</button></div>
 <div id="m-in" hidden><label class="mode" id="m-admin">Mode admin<input type="checkbox" id="mode" role="switch"></label><button type="button" id="m-pass">Changer le mot de passe</button><button type="button" id="logout">Se déconnecter</button></div></div>
 <dialog id="auth" class="glass" aria-labelledby="au-titre"><form id="au-form">
 <h3 id="au-titre"></h3>
@@ -1066,7 +1066,6 @@ function ask(t){
   auth.animate([{opacity:0,transform:`translate(${a.x+a.width/2-r.x-r.width/2}px,${a.y+a.height/2-r.y-r.height/2}px) scale(.08)`},{opacity:1,transform:'none'}],{duration:calm?0:450,easing:'cubic-bezier(.2,.8,.2,1)'});
 }
 $('#m-login').onclick=()=>ask('login');
-$('#m-create').onclick=()=>ask('create');
 $('#m-pass').onclick=()=>ask('pass');
 mode.onchange=()=>show(admin&&mode.checked);
 $('#au-form').onsubmit=async e=>{
