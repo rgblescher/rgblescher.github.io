@@ -703,10 +703,17 @@ a.button,.tabs a{text-decoration:none}.hero .actions a{position:relative;overflo
 
   <main id="contenu" class="pager"><div class="panel"><section class="hero" id="accueil">
       <div class="container hero-grid">
+        <div class="hero-content">
+      <h1>Annie Veilly — Artiste peintre contemporaine</h1>
+      <p>
+        Découvrez mes peintures originales, tableaux abstraits et créations sur toile
+        disponibles à la vente ou en exposition.
+      </p>
         <div class="actions">
           <a class="button" href="#oeuvres">Découvrir les œuvres</a>
           <a class="button secondary" href="#contact">Me contacter</a>
         </div>
+        </div>  
         <div class="hero-art">
           <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgOTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+Q29tcG9zaXRpb24gYWJzdHJhaXRlIG9yaWdpbmFsZTwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPkRlcyBjYXJ0ZXMgc3R5bGlzw6llcywgZGVzIGNlcmNsZXMgZXQgZGVzIGZvcm1lcyBnw6lvbcOpdHJpcXVlcyBzdXIgdW4gZm9uZCBjcsOobWUuPC9kZXNjPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iOTAwIiBmaWxsPSIjZThkZmQyIi8+CiAgPGNpcmNsZSBjeD0iNjIwIiBjeT0iMTcwIiByPSIxNTAiIGZpbGw9IiNkOWE0NDEiLz4KICA8Y2lyY2xlIGN4PSI2MjAiIGN5PSIxNzAiIHI9IjgyIiBmaWxsPSIjZjVmMWVhIi8+CiAgPHJlY3QgeD0iOTAiIHk9IjE1MCIgd2lkdGg9IjI1MCIgaGVpZ2h0PSIzNjAiIHJ4PSIyOCIgZmlsbD0iI2I0NGIzNiIgdHJhbnNmb3JtPSJyb3RhdGUoLTE4IDkwIDE1MCkiLz4KICA8cmVjdCB4PSIxMzAiIHk9IjE5MCIgd2lkdGg9IjI1MCIgaGVpZ2h0PSIzNjAiIHJ4PSIyOCIgZmlsbD0iI2Y1ZjFlYSIgc3Ryb2tlPSIjMjAyMDFlIiBzdHJva2Utd2lkdGg9IjgiIHRyYW5zZm9ybT0icm90YXRlKDEyIDEzMCAxOTApIi8+CiAgPHBhdGggZD0iTTE3MCAzMDBoMTcwTTE3MCAzNTBoMTEwTTE3MCA0MDBoMTUwIiBzdHJva2U9IiMyMDIwMWUiIHN0cm9rZS13aWR0aD0iMTQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0wIDcwMEw4MDAgNDIwVjkwMEgwWiIgZmlsbD0iIzMxNGM1NyIvPgogIDxwYXRoIGQ9Ik0xMTAgNjUwTDQyMCA1NDBMNjkwIDY5MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjVmMWVhIiBzdHJva2Utd2lkdGg9IjE4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSI0MTAiIGN5PSI1OTAiIHI9IjU0IiBmaWxsPSIjZDlhNDQxIi8+CiAgPHJlY3QgeD0iNTEwIiB5PSI1NjAiIHdpZHRoPSIxNzAiIGhlaWdodD0iMjQwIiByeD0iMjQiIGZpbGw9IiNmNWYxZWEiIHRyYW5zZm9ybT0icm90YXRlKDE4IDUxMCA1NjApIi8+Cjwvc3ZnPgo=" alt="Composition abstraite originale aux formes géométriques">
         </div>
