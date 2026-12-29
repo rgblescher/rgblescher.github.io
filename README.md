@@ -5,7 +5,6 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Portfolio d’Annie Veilly, artiste peintre.">
-  <meta name="google-site-verification" content="y1NB6SYxmk8U9V6fsXgJ0wV8jL8EiSrge6Ew-qsPCgY" />
   <title>Annie Veilly — Artiste peintre</title>
   <style>
 /* Cormorant Garamond et Jost, licence SIL OFL 1.1 */
