@@ -692,6 +692,7 @@ a.button,.tabs a{text-decoration:none}.hero .actions a{position:relative;overflo
 .legal-links{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center}.legal-links button,.lien{background:none;border:0;padding:6px 0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 .info{font-size:.85rem;color:var(--muted);margin:8px 0}#legal{background:#fff;padding:22px;overflow:auto;line-height:1.6}#legal h3{margin-top:28px}
 </style>
+<meta name="google-site-verification" content="y1NB6SYxmk8U9V6fsXgJ0wV8jL8EiSrge6Ew-qsPCgY" />
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
